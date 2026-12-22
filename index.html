@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#2C5E5A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="План малышки" />
-  <title>План развития на 4 недели (8–9 месяцев)</title>
+  <meta name="apple-mobile-web-app-title" content="План / Plaan" />
+  <title>План развития / Beebi arenguplaan (8–9)</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="manifest" href="manifest.json" />
@@ -25,7 +25,6 @@
       --accent: #C97B63;
       --success: #2F7D57;
       --success-soft: #E9F6EF;
-      --warn: #B87B1F;
       --shadow: 0 2px 10px rgba(38, 44, 46, 0.05);
       --c-music: #C97B63;
       --c-motor: #3B8269;
@@ -80,6 +79,13 @@
         align-items: flex-start;
       }
     }
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .badges {
       display: flex;
       flex-wrap: wrap;
@@ -106,15 +112,40 @@
       color: #E3F0EE;
     }
 
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #FAF7F2;
+      color: #2C5E5A;
+    }
+
     /* Sync status pill */
     .sync-pill {
       display: inline-flex;
       align-items: center;
-      align-self: flex-start;
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
@@ -132,7 +163,7 @@
 
     /* Progress bar */
     .progress-wrap {
-      margin-top: 14px;
+      margin-top: 12px;
       background: rgba(255, 255, 255, 0.12);
       border-radius: 12px;
       padding: 10px 12px;
@@ -428,9 +459,18 @@
       font-size: 14px;
       line-height: 1.48;
       white-space: pre-wrap;
+      overflow-wrap: break-word;
       padding-left: 10px;
       border-left: 3px solid #E5B4A3;
       color: #2B2422;
+    }
+    .lyric-et-note {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 5px 8px;
+      border-radius: 7px;
     }
 
     /* Map links */
@@ -550,23 +590,25 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <div class="badges">
-            <span class="badge">8–9 месяцев</span>
-            <span class="badge">Ползает и встаёт у опоры</span>
-            <span class="badge">Перт, WA</span>
-          </div>
-          <h1>План развития малышки</h1>
-          <div class="hero-sub">4 недели: понедельник–пятница, русские потешки и прогулки по Перту</div>
+          <div class="badges" id="heroBadges"></div>
+          <h1 id="heroTitle"></h1>
+          <div class="hero-sub" id="heroSub"></div>
         </div>
-        <div class="sync-pill" id="syncPill" title="Синхронизация между телефоном и компьютером">
-          <span class="sync-dot" id="syncDot"></span>
-          <span id="syncText">Загрузка...</span>
+        <div class="hero-controls">
+          <div class="lang-switch" role="group" aria-label="Language / Язык / Keel">
+            <button type="button" class="lang-btn" id="btnLangRu" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" id="btnLangEt" data-lang="et">ET</button>
+          </div>
+          <div class="sync-pill" id="syncPill">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncText">...</span>
+          </div>
         </div>
       </div>
 
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="progressLabel">Выполнено 0 из 20 дней</span>
+          <span id="progressLabel"></span>
           <span id="progressPct">0%</span>
         </div>
         <div class="progress-track">
@@ -577,36 +619,20 @@
 
     <div class="toolbar">
       <div class="toolbar-group">
-        <label for="swimDaySelect">Бассейн:</label>
-        <select id="swimDaySelect" aria-label="День бассейна">
-          <option value="0">Понедельник</option>
-          <option value="1">Вторник</option>
-          <option value="2" selected>Среда</option>
-          <option value="3">Четверг</option>
-          <option value="4">Пятница</option>
-        </select>
+        <label for="swimDaySelect" id="swimLabel"></label>
+        <select id="swimDaySelect"></select>
       </div>
       <div class="toolbar-group">
-        <button id="refreshBtn" class="btn btn-ghost" type="button">Обновить</button>
-        <button id="copyLinkBtn" class="btn btn-primary" type="button">Скопировать ссылку</button>
+        <button id="refreshBtn" class="btn btn-ghost" type="button"></button>
+        <button id="copyLinkBtn" class="btn btn-primary" type="button"></button>
       </div>
     </div>
 
-    <nav class="tabs" id="tabBar" aria-label="Недели">
-      <button class="tab active" data-tab="all" type="button">Все недели</button>
-      <button class="tab" data-tab="1" type="button">Неделя 1</button>
-      <button class="tab" data-tab="2" type="button">Неделя 2</button>
-      <button class="tab" data-tab="3" type="button">Неделя 3</button>
-      <button class="tab" data-tab="4" type="button">Неделя 4</button>
-      <button class="tab" data-tab="tips" type="button">Советы и Перт</button>
-    </nav>
+    <nav class="tabs" id="tabBar"></nav>
 
     <main id="contentArea"></main>
 
-    <p class="footer-note">
-      Совет для телефона: нажмите «Поделиться» и выберите «На экран «Домой»», чтобы открывать план как приложение.<br />
-      Галочки и заметки автоматически синхронизируются по вашей личной ссылке.
-    </p>
+    <p class="footer-note" id="footerNote"></p>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -614,283 +640,641 @@
   <script>
     const SUPABASE_URL = "https://mdgxwgjjjizrmeqcltdu.supabase.co";
     const SUPABASE_KEY = "sb_publishable_nxUihUoy2--4DZwOEuT6ag_OibWSn2d";
-    const DAY_NAMES = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"];
 
-    const PILLAR_META = {
-      music:   { label: "Песни и речь", color: "var(--c-music)", duration: "10–15 мин" },
-      motor:   { label: "Движение и опора", color: "var(--c-motor)", duration: "15–20 мин" },
-      swim:    { label: "Бассейн", color: "var(--c-swim)", duration: "30–45 мин" },
-      sensory: { label: "Моторика и логика", color: "var(--c-sensory)", duration: "15–20 мин" },
-      outing:  { label: "Прогулка в Перте", color: "var(--c-outing)", duration: "45–90 мин" }
+    const I18N = {
+      ru: {
+        pageTitle: "План развития малышки (8–9 мес.)",
+        badges: ["8–9 месяцев", "Ползает и встаёт у опоры", "Перт, WA"],
+        heroTitle: "План развития малышки",
+        heroSub: "4 недели: понедельник–пятница, русские потешки и прогулки по Перту",
+        syncOk: "Синхронизировано",
+        syncSaving: "Сохранение...",
+        syncLoading: "Синхронизация...",
+        syncOffline: "Офлайн",
+        progressText: (done, total) => `Выполнено ${done} из ${total} дней`,
+        swimLabel: "Бассейн:",
+        refreshBtn: "Обновить",
+        copyLinkBtn: "Скопировать ссылку",
+        toastSynced: "Синхронизировано",
+        toastCopied: "Личная ссылка скопирована!",
+        copyPrompt: "Скопируйте вашу личную ссылку:",
+        tabs: { all: "Все недели", 1: "Неделя 1", 2: "Неделя 2", 3: "Неделя 3", 4: "Неделя 4", tips: "Советы и Перт" },
+        days: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"],
+        weekCount: (d) => `${d} / 5 готово`,
+        doneChip: "Готово",
+        noteChip: "• Заметка",
+        skillsLabel: "Что развивает:",
+        mapSuffix: "(Карта)",
+        noteLabel: "Заметка / реакция малышки",
+        notePlaceholder: "Например: смеялась, сказала мама...",
+        titleLabel: "Своё название (если хотите заменить)",
+        footerHtml: "Совет для телефона: нажмите «Поделиться» и выберите «На экран «Домой»», чтобы открывать план как приложение.<br />Галочки и заметки синхронизируются автоматически; язык выбирается отдельно на каждом устройстве.",
+        pillars: {
+          music:   { label: "Песни и речь", duration: "10–15 мин" },
+          motor:   { label: "Движение и опора", duration: "15–20 мин" },
+          swim:    { label: "Бассейн", duration: "30–45 мин" },
+          sensory: { label: "Моторика и логика", duration: "15–20 мин" },
+          outing:  { label: "Прогулка в Перте", duration: "45–90 мин" }
+        }
+      },
+      et: {
+        pageTitle: "Beebi arenguplaan (8–9 kuud)",
+        badges: ["8–9 kuud", "Roomab ja seisab toe najal", "Perth, WA"],
+        heroTitle: "Beebi arenguplaan",
+        heroSub: "4 nädalat: esmaspäevast reedeni, venekeelsed salmid, mängud ja Perthi väljasõidud",
+        syncOk: "Sünkroonitud",
+        syncSaving: "Salvestamine...",
+        syncLoading: "Sünkroonimine...",
+        syncOffline: "Võrguühenduseta",
+        progressText: (done, total) => `Tehtud ${done} / ${total} päevast`,
+        swimLabel: "Ujula:",
+        refreshBtn: "Värskenda",
+        copyLinkBtn: "Kopeeri link",
+        toastSynced: "Sünkroonitud!",
+        toastCopied: "Isiklik link on kopeeritud!",
+        copyPrompt: "Kopeeri oma isiklik link:",
+        tabs: { all: "Kõik nädalad", 1: "Nädal 1", 2: "Nädal 2", 3: "Nädal 3", 4: "Nädal 4", tips: "Nõuanded ja Perth" },
+        days: ["Esmaspäev", "Teisipäev", "Kolmapäev", "Neljapäev", "Reede"],
+        weekCount: (d) => `${d} / 5 tehtud`,
+        doneChip: "Tehtud",
+        noteChip: "• Märge",
+        skillsLabel: "Mida arendab:",
+        mapSuffix: "(Kaart)",
+        noteLabel: "Märge / kuidas lapsele meeldis",
+        notePlaceholder: "Nt: naeris kõvasti, ütles mama...",
+        titleLabel: "Oma pealkiri (soovi korral)",
+        footerHtml: "Nipp telefonile: vajuta «Jaga» ja vali «Lisa avaekraanile», et avada plaan nagu äpp.<br />Linnukesed ja märkmed sünkroonitakse automaatselt; keelt saab valida igas seadmes eraldi.",
+        pillars: {
+          music:   { label: "Laulud ja kõne", duration: "10–15 min" },
+          motor:   { label: "Liikumine ja tasakaal", duration: "15–20 min" },
+          swim:    { label: "Ujumine", duration: "30–45 min" },
+          sensory: { label: "Peenmotoorika ja loogika", duration: "15–20 min" },
+          outing:  { label: "Väljasõit Perthis", duration: "45–90 min" }
+        }
+      }
+    };
+
+    const PILLAR_COLORS = {
+      music: "var(--c-music)",
+      motor: "var(--c-motor)",
+      swim: "var(--c-swim)",
+      sensory: "var(--c-sensory)",
+      outing: "var(--c-outing)"
     };
 
     const WEEKS = [
       {
         week: 1,
-        title: "Неделя 1: Активное ползание, ритм и первые слова",
+        title: {
+          ru: "Неделя 1: Активное ползание, ритм и первые слова",
+          et: "Nädal 1: Aktiivne roomamine, rütm ja esimesed sõnad"
+        },
         activities: [
           {
             id: "w1-music", pillar: "music",
-            title: "Русские потешки («Ладушки», «Сорока-ворона») и «Мама тут!»",
-            skills: "Чувство ритма, ладошки, тактильная стимуляция речи, закрепление слова «мама» и первых слогов («дай», «на»).",
-            steps: [
-              "Сядьте лицом к лицу, чтобы малышка хорошо видела ваши губы. Повторяйте каждую потешку 2–3 раза с весёлыми паузами.",
-              "Игра «Мама тут!»: накиньте лёгкий платочек себе на лицо, спросите «Где мама?», снимите и улыбнитесь: «Мама тут!». Передавайте мячик друг другу со словами «Дай!» и «На!»."
-            ],
+            title: {
+              ru: "Русские потешки («Ладушки», «Сорока-ворона») и «Мама тут!»",
+              et: "Venekeelsed salmid («Laduški», «Soroka-vorona») ja «Emme on siin!»"
+            },
+            skills: {
+              ru: "Чувство ритма, ладошки, тактильная стимуляция речи, закрепление слова «мама» и первых слогов («дай», «на»).",
+              et: "Rütmitunne, plaksutamine, peopesa kõnepunktide stimulatsioon, sõna «mama» ja esimeste silpide («dai», «na») kinnistamine."
+            },
+            steps: {
+              ru: [
+                "Сядьте лицом к лицу, чтобы малышка хорошо видела ваши губы. Повторяйте каждую потешку 2–3 раза с весёлыми паузами.",
+                "Игра «Мама тут!»: накиньте лёгкий платочек себе на лицо, спросите «Где мама?», снимите и улыбнитесь: «Мама тут!». Передавайте мячик друг другу со словами «Дай!» и «На!»."
+              ],
+              et: [
+                "Istuge näoga vastakuti, et laps näeks selgelt suu liikumist. Korrake salme rahulikult 2–3 korda koos lõbusate pausidega.",
+                "Mäng «Kus on emme?» (või «Kus on issi?»): pane kerge rätik näo ette, küsi «Где мама?» / «Kus on issi?», tõmba ära ja naerata. Andke palli käest kätte sõnadega «Дай!» / «Anna!» ja «На!» / «Palun!»."
+              ]
+            },
             lyrics: [
               {
-                name: "1. «Ладушки»",
-                how: "Хлопаем в ритм, поднимаем ручки на «Полетели!», кладём на голову на «На головку сели!».",
-                text: "Ладушки, ладушки!\nГде были? У бабушки!\nЧто ели? Кашку!\nЧто пили? Простоквашку!\nКашка сладенька, бабушка добренька!\nПопили, поели, шу-у-у! Полетели!\nНа головку сели! Сели, посидели, прочь улетели!"
+                name: { ru: "1. «Ладушки»", et: "1. «Ладушки» (plaksutamismäng)" },
+                how: {
+                  ru: "Хлопаем в ритм, поднимаем ручки на «Полетели!», кладём на голову на «На головку сели!».",
+                  et: "Plaksuta kätega rütmis, tõsta käed üles sõnal «Полетели!» (lendasid!) ja pane õrnalt pea peale sõnal «На головку сели!»."
+                },
+                text: "Ладушки, ладушки!\nГде были? У бабушки!\nЧто ели? Кашку!\nЧто пили? Простоквашку!\nКашка сладенька, бабушка добренька!\nПопили, поели, шу-у-у! Полетели!\nНа головку сели! Сели, посидели, прочь улетели!",
+                etNote: "Eesti vaste: «Patsu-patsu kooki, veere-veere kakku, viska ahju, suh-suh-suh!»"
               },
               {
-                name: "2. «Сорока-ворона»",
-                how: "Рисуем круги в ладошке, загибаем по очереди пальчики от большого к мизинцу, заканчиваем доброй щекоткой.",
-                text: "Сорока-ворона кашку варила,\nДеток кормила:\nЭтому дала, этому дала,\nЭтому дала, этому дала,\nА этому не дала: ты дров не рубил,\nВоду не носил, кашку не варил!\n(«Ну ладно, и тебе дам!» и мягкая щекотка!)"
+                name: { ru: "2. «Сорока-ворона»", et: "2. «Сорока-ворона» (peopesa- ja sõrmemassaaž)" },
+                how: {
+                  ru: "Рисуем круги в ладошке, загибаем по очереди пальчики от большого к мизинцу, заканчиваем доброй щекоткой.",
+                  et: "Tee sõrmega ringe tema peopesas (harakas keetis putru), painuta kordamööda sõrmi pöidlast väikese sõrmeni ja lõpeta õrna kõditamisega."
+                },
+                text: "Сорока-ворона кашку варила,\nДеток кормила:\nЭтому дала, этому дала,\nЭтому дала, этому дала,\nА этому не дала: ты дров не рубил,\nВоду не носил, кашку не варил!\n(«Ну ладно, и тебе дам!» и мягкая щекотка!)",
+                etNote: "Eesti vaste: «Harakas keetis putru... sellele andis, sellele andis...»"
               }
             ]
           },
           {
             id: "w1-motor", pillar: "motor",
-            title: "Полоса препятствий «Ползи сверху и снизу»",
-            skills: "Сила корпуса и рук, ловкость, пространственное мышление («сверху» и «снизу»), уверенное ползание босиком.",
-            steps: [
-              "Разложите на полу плотную диванную подушку (15–20 см), скрученное полотенце и сделайте «туннель» (плед через два устойчивых стула или мама-мостик на четвереньках).",
-              "Занимайтесь босиком. Положите яркую игрушку по ту сторону туннеля и зовите: «Ползи под мостиком! Молодец! Теперь на подушку забирайся!»"
-            ]
+            title: {
+              ru: "Полоса препятствий «Ползи сверху и снизу»",
+              et: "Takistusrada «Rooma üle ja alt läbi»"
+            },
+            skills: {
+              ru: "Сила корпуса и рук, ловкость, пространственное мышление («сверху» и «снизу»), уверенное ползание босиком.",
+              et: "Kere- ja käte tugevus, osavus, ruumitaju («peal» ja «all»), kindel paljajalu roomamine."
+            },
+            steps: {
+              ru: [
+                "Разложите на полу плотную диванную подушку (15–20 см), скрученное полотенце и сделайте «туннель» (плед через два устойчивых стула или мама-мостик на четвереньках).",
+                "Занимайтесь босиком. Положите яркую игрушку по ту сторону туннеля и зовите: «Ползи под мостиком! Молодец! Теперь на подушку забирайся!»"
+              ],
+              et: [
+                "Tee põrandale rada: kõvem diivanipadi (15–20 cm kõrge, et üle ronida), kokkurullitud käterätik ja «tunnel» (pleed üle kahe stabiilse tooli või vanem ise käpuli «sillaks»).",
+                "Harjutage paljajalu, et varbad saaksid hästi haakuda. Pane värviline mänguasi tunneli teisele poole ja meelita teda läbi roomama ning padja otsa ronima."
+              ]
+            }
           },
           {
             id: "w1-swim", pillar: "swim",
-            title: "Бассейн: «Кап-кап» и пружинки на ножках у мелкого бортика",
-            skills: "Баланс в воде, сила ножек, координация и первые водные слова.",
-            steps: [
-              "Возьмите мягкую детскую лейку или стаканчик, поливайте тёплую воду на ручки и плечи: «Кап-кап-кап! Водичка тёплая! Буль-буль!»",
-              "Поддерживая за корпус у мелкой ступеньки или бортика, дайте ей весело попружинить ножками: «Прыг-прыг! Шлёп-шлёп!»"
-            ]
+            title: {
+              ru: "Бассейн: «Кап-кап» и пружинки на ножках у мелкого бортика",
+              et: "Ujumine: «Tilk-tilk» vee valamine ja vetrumine jalgadel"
+            },
+            skills: {
+              ru: "Баланс в воде, сила ножек, координация и первые водные слова.",
+              et: "Tasakaal vees, jalgade jõud, koordinatsioon ja esimesed veega seotud sõnad."
+            },
+            steps: {
+              ru: [
+                "Возьмите мягкую детскую лейку или стаканчик, поливайте тёплую воду на ручки и плечи: «Кап-кап-кап! Водичка тёплая! Буль-буль!»",
+                "Поддерживая за корпус у мелкой ступеньки или бортика, дайте ей весело попружинить ножками: «Прыг-прыг! Шлёп-шлёп!»"
+              ],
+              et: [
+                "Võta kaasa pehme kastekann või plasttops ja nirista õrnalt sooja vett kätele ja õlgadele («Кап-кап-кап!» / «Tilk-tilk!»).",
+                "Toeta teda kerest madalal trepiastmel või basseini serva ääres ja lase jalgadel lõbusalt vedrutada ja vett plätsutada."
+              ]
+            }
           },
           {
             id: "w1-sensory", pillar: "sensory",
-            title: "Коробка с платочками и «Под каким стаканчиком мячик?»",
-            skills: "Пинцетный захват, логика, память и продвинутое постоянство объекта.",
-            steps: [
-              "Коробка с платочками: сложите 5–6 ярких лёгких платочков в пустую коробку из-под салфеток (убрав острый пластик). Пусть вытягивает их по одному, пока вы называете цвета.",
-              "Два стаканчика: поставьте два непрозрачных стаканчика, на её глазах накройте одним маленький безопасный мячик и спросите: «Где мячик? Ищи!». Когда станет легко, плавно поменяйте стаканчики местами."
-            ]
+            title: {
+              ru: "Коробка с платочками и «Под каким стаканчиком мячик?»",
+              et: "Rätikukarp ja «Kumma topsi all on pall?»"
+            },
+            skills: {
+              ru: "Пинцетный захват, логика, память и продвинутое постоянство объекта.",
+              et: "Pintsetthaare (pöial ja nimetissõrm), loogika, mälu ja objekti jäävus."
+            },
+            steps: {
+              ru: [
+                "Коробка с платочками: сложите 5–6 ярких лёгких платочков в пустую коробку из-под салфеток (убрав острый пластик). Пусть вытягивает их по одному, пока вы называете цвета.",
+                "Два стаканчика: поставьте два непрозрачных стаканчика, на её глазах накройте одним маленький безопасный мячик и спросите: «Где мячик? Ищи!». Когда станет легко, плавно поменяйте стаканчики местами."
+              ],
+              et: [
+                "Rätikukarp: pane 5–6 värvilist kerget rätikut või musliinlappi tühja salvrätikarpi (eemalda terav kileava). Las ta tõmbab neid ükshaaval välja, samal ajal kui nimetad värve.",
+                "Kaks topsi: pane ette kaks läbipaistmatut plasttopsi ja peida tema nähes ühe alla väike ohutu pall. Küsi: «Kus pall on?». Kui see saab lihtsaks, vaheta topside kohti aeglaselt."
+              ]
+            }
           },
           {
             id: "w1-outing", pillar: "outing",
-            title: "Прогулка в Перте: Kings Park (Poolgarla / May Drive Parkland)",
-            skills: "Вставание и ходьба у безопасных перил, ползание по траве, звуки птиц и летние природные слова.",
-            steps: [
-              "Летом приезжайте в 8:00–9:30 утра (возьмите плед, панамку и воду). В Poolgarla Family Area (Ivey Watson Playground) огороженная зона до 6 лет с мягким покрытием рядом с Koorak Café.",
-              "Дайте ей безопасно вставать у низких перил, ползать босиком по траве в тени эвкалиптов («Птичка поёт! Листики шуршат: ш-ш-ш!») и пару минут покачаться в детских качелях-ведерке."
-            ],
+            title: {
+              ru: "Прогулка в Перте: Kings Park (Poolgarla / May Drive Parkland)",
+              et: "Väljasõit Perthis: Kings Park (Poolgarla / May Drive Parkland)"
+            },
+            skills: {
+              ru: "Вставание и ходьба у безопасных перил, ползание по траве, звуки птиц и летние природные слова.",
+              et: "Turvaline püsti tõusmine madalate käsipuude ääres, paljajalu murul roomamine, linnuhääled ja looduse avastamine."
+            },
+            steps: {
+              ru: [
+                "Летом приезжайте в 8:00–9:30 утра (возьмите плед, панамку и воду). В Poolgarla Family Area (Ivey Watson Playground) огороженная зона до 6 лет с мягким покрытием рядом с Koorak Café.",
+                "Дайте ей безопасно вставать у низких перил, ползать босиком по траве в тени эвкалиптов («Птичка поёт! Листики шуршат: ш-ш-ш!») и пару минут покачаться в детских качелях-ведерке."
+              ],
+              et: [
+                "Suvel mine kohale hommikul kell 8:00–9:30 (võta kaasa piknikutekk, müts ja vesi). Poolgarla Family Area (Ivey Watson Playground) on aiaga piiratud alla 6-aastaste ala pehme kattega, kohe Koorak Café kõrval.",
+                "Lase tal madalate piirete najal püsti seista, varjuliste eukalüptide all paljajalu murul roomata, linde kuulata ja paar minutit beebikiiges kiikuda."
+              ]
+            },
             maps: [
-              { label: "Poolgarla (Ivey Watson)", url: "https://www.google.com/maps/search/?api=1&query=Ivey+Watson+Playground+Kings+Park+Perth" },
-              { label: "May Drive Parkland", url: "https://www.google.com/maps/search/?api=1&query=May+Drive+Parkland+Kings+Park+Perth" }
+              { label: { ru: "Poolgarla (Ivey Watson)", et: "Poolgarla (Ivey Watson)" }, url: "https://www.google.com/maps/search/?api=1&query=Ivey+Watson+Playground+Kings+Park+Perth" },
+              { label: { ru: "May Drive Parkland", et: "May Drive Parkland" }, url: "https://www.google.com/maps/search/?api=1&query=May+Drive+Parkland+Kings+Park+Perth" }
             ]
           }
         ]
       },
       {
         week: 2,
-        title: "Неделя 2: Ходьба вдоль опоры (круизинг), баланс и пинцетный захват",
+        title: {
+          ru: "Неделя 2: Ходьба вдоль опоры (круизинг), баланс и пинцетный захват",
+          et: "Nädal 2: Toe najal kõndimine, tasakaal ja pintsetthaare"
+        },
         activities: [
           {
             id: "w2-music", pillar: "music",
-            title: "«По кочкам», «Идёт коза рогатая» и «Топ-топ, топает малыш»",
-            skills: "Вестибулярный аппарат, предвосхищение и память, радость от собственных шагов.",
-            steps: [
-              "Делайте весёлую паузу на 1 секунду перед словами «бух!» и «забодаю!», чтобы дочка с восторгом ждала кульминацию.",
-              "Когда она стоит и переступает у дивана, напевайте «Топ-топ, топает малыш!» и хлопайте в ритм её шагам."
-            ],
+            title: {
+              ru: "«По кочкам», «Идёт коза рогатая» и «Топ-топ, топает малыш»",
+              et: "«Po kotškam», «Idjot koza rogataja» ja «Top-top» sammulaul"
+            },
+            skills: {
+              ru: "Вестибулярный аппарат, предвосхищение и память, радость от собственных шагов.",
+              et: "Tasakaaluorgan (vestibulaarsüsteem), ootusärevus ja mälu, rõõm esimestest sammudest."
+            },
+            steps: {
+              ru: [
+                "Делайте весёлую паузу на 1 секунду перед словами «бух!» и «забодаю!», чтобы дочка с восторгом ждала кульминацию.",
+                "Когда она стоит и переступает у дивана, напевайте «Топ-топ, топает малыш!» и хлопайте в ритм её шагам."
+              ],
+              et: [
+                "Tee 1-sekundiline põnev paus enne sõnu «бух!» (pots!) ja «забодаю!» (puksin!), sest see arendab ootusärevust ja mälu.",
+                "Kui ta seisab ja astub diivani najal, laula kaasa «Топ-топ, топает малыш!» (tatsa-tatsa!) ja plaksuta sammude rütmis."
+              ]
+            },
             lyrics: [
               {
-                name: "1. «По ровненькой дорожке / По кочкам»",
-                how: "Сидя на коленях лицом к маме: мягкие покачивания и аккуратное опускание между колен на «бух!».",
-                text: "По ровненькой дорожке,\nПо ровненькой дорожке\nШагают наши ножки:\nТоп-топ-топ, топ-топ-топ!\nПо камешкам, по камешкам,\nПо кочкам, по кочкам,\nПо маленьким листочкам...\nВ ямку: бух!"
+                name: { ru: "1. «По ровненькой дорожке / По кочкам»", et: "1. «По ровненькой дорожке / По кочкам» (hüpitamismäng)" },
+                how: {
+                  ru: "Сидя на коленях лицом к маме: мягкие покачивания и аккуратное опускание между колен на «бух!».",
+                  et: "Istub näoga sinu poole põlvedel: õrn hüpitamine, künklikult «по кочкам» ajal ja õrn langetamine põlvede vahele sõnal «бух!»."
+                },
+                text: "По ровненькой дорожке,\nПо ровненькой дорожке\nШагают наши ножки:\nТоп-топ-топ, топ-топ-топ!\nПо камешкам, по камешкам,\nПо кочкам, по кочкам,\nПо маленьким листочкам...\nВ ямку: бух!",
+                etNote: "Eesti vaste: «Sõit-sõit-sõit linna, mis sinna minna... auku pots!»"
               },
               {
-                name: "2. «Идёт коза рогатая»",
-                how: "Делаем «рожки» пальцами и медленно подходим к животику, меняя голос с низкого на весёлый.",
-                text: "Идёт коза рогатая,\nИдёт коза бодатая,\nНожками топ-топ,\nГлазками хлоп-хлоп!\nКто каши не ест,\nМолока не пьёт,\nЗабодаю, забодаю, забодаю!\n(лёгкая щекотка животика!)"
+                name: { ru: "2. «Идёт коза рогатая»", et: "2. «Идёт коза рогатая» (sarvedega kits)" },
+                how: {
+                  ru: "Делаем «рожки» пальцами и медленно подходим к животику, меняя голос с низкого на весёлый.",
+                  et: "Tee sõrmedest väikesed sarved ja liigu aeglaselt kõhu poole, lõpus kerge kõdi."
+                },
+                text: "Идёт коза рогатая,\nИдёт коза бодатая,\nНожками топ-топ,\nГлазками хлоп-хлоп!\nКто каши не ест,\nМолока не пьёт,\nЗабодаю, забодаю, забодаю!\n(лёгкая щекотка животика!)",
+                etNote: "Tähendus: Tuleb sarvedega kits, kes putru ei söö, seda puksib (kõdi-kõdi!)."
               }
             ]
           },
           {
             id: "w2-motor", pillar: "motor",
-            title: "«Идём вдоль дивана за игрушками» и переход между опорами",
-            skills: "Уверенные приставные шаги вправо и влево, перенос веса тела, поворот корпуса к новой опоре.",
-            steps: [
-              "Расставьте 3–4 любимые игрушки вдоль дивана на расстоянии 30–40 см, чтобы она шла приставными шагами сначала вправо, потом влево.",
-              "Уровень выше: поставьте устойчивый невысокий пуфик в 20–25 см от дивана с игрушкой сверху, чтобы она училась разворачивать корпус и перекладывать ручку на соседнюю опору."
-            ]
+            title: {
+              ru: "«Идём вдоль дивана за игрушками» и переход между опорами",
+              et: "«Kõnnime diivani najal mänguasjade järel» ja üleminek teisele toele"
+            },
+            skills: {
+              ru: "Уверенные приставные шаги вправо и влево, перенос веса тела, поворот корпуса к новой опоре.",
+              et: "Kindlad külgsammud nii paremale kui vasakule, keharaskuse ülekandmine ja keha pööramine uue toe suunas."
+            },
+            steps: {
+              ru: [
+                "Расставьте 3–4 любимые игрушки вдоль дивана на расстоянии 30–40 см, чтобы она шла приставными шагами сначала вправо, потом влево.",
+                "Уровень выше: поставьте устойчивый невысокий пуфик в 20–25 см от дивана с игрушкой сверху, чтобы она училась разворачивать корпус и перекладывать ручку на соседнюю опору."
+              ],
+              et: [
+                "Aseta 3–4 lemmikmänguasja piki diivanit 30–40 cm vahedega, et ta harjutaks külgsamme nii paremale kui ka vasakule poole.",
+                "Järgmine tase: pane diivanist 20–25 cm kaugusele stabiilne madal tumba (mänguasi peal), et ta õpiks keha pöörama ja ühe käega järgmise toe poole ulatuma."
+              ]
+            }
           },
           {
             id: "w2-swim", pillar: "swim",
-            title: "Бассейн: шаги вдоль бортика и активное плавание за уточкой",
-            skills: "Укрепление рук и ног, попеременные движения ножек в воде.",
-            steps: [
-              "Страхуя за корпус, дайте ей ухватиться за край бассейна и переступать вдоль бортика к плавающей игрушке.",
-              "Поплавайте на животике за яркой уточкой под ритмичное: «Ножки-ножки, шлёп-шлёп-шлёп! Плывём за уточкой!»"
-            ]
+            title: {
+              ru: "Бассейн: шаги вдоль бортика и активное плавание за уточкой",
+              et: "Ujumine: sammud basseini serva ääres ja ujumine pardi järel"
+            },
+            skills: {
+              ru: "Укрепление рук и ног, попеременные движения ножек в воде.",
+              et: "Käte ja jalgade tugevdamine, vahelduv jalgade töö vees."
+            },
+            steps: {
+              ru: [
+                "Страхуя за корпус, дайте ей ухватиться за край бассейна и переступать вдоль бортика к плавающей игрушке.",
+                "Поплавайте на животике за яркой уточкой под ритмичное: «Ножки-ножки, шлёп-шлёп-шлёп! Плывём за уточкой!»"
+              ],
+              et: [
+                "Toetades teda kerest, lase tal basseini servast kinni hoida ja piki äärt ujuva mänguasja poole liikuda.",
+                "Ujutage teda kõhuli värvilise pardi järel, innustades vaheldumisi jalgadega sulistama."
+              ]
+            }
           },
           {
             id: "w2-sensory", pillar: "sensory",
-            title: "Корзина сокровищ и «Отклей ленту стоя» (Vertical Tape Peel)",
-            skills: "Точный пинцетный захват, баланс стоя с одной свободной рукой, сравнение текстур и звуков.",
-            steps: [
-              "Отклей ленту стоя (10 мин): наклейте 6–8 полосок малярного скотча (painter's tape) на стеклянную дверь на уровне её груди, чуть загнув кончик. Пусть стоит, держится одной ручкой и отклеивает полоски щипком другой (следите, чтобы скотч не попадал в рот).",
-              "Корзина сокровищ (10 мин): деревянная ложка, металлическая чашка, силиконовый венчик, мягкая чистая кисть и плотно заклеенная прозрачная баночка с рисом. Постучите ложкой по чашке: «Тук-тук! Звенит!»"
-            ]
+            title: {
+              ru: "Корзина сокровищ и «Отклей ленту стоя» (Vertical Tape Peel)",
+              et: "Aardekorv ja «Tõmba teibiriba püsti seistes lahti»"
+            },
+            skills: {
+              ru: "Точный пинцетный захват, баланс стоя с одной свободной рукой, сравнение текстур и звуков.",
+              et: "Täpne pintsetthaare, tasakaal püsti seistes ühe vaba käega, eri materjalide ja helide võrdlemine."
+            },
+            steps: {
+              ru: [
+                "Отклей ленту стоя (10 мин): наклейте 6–8 полосок малярного скотча (painter's tape) на стеклянную дверь на уровне её груди, чуть загнув кончик. Пусть стоит, держится одной ручкой и отклеивает полоски щипком другой (следите, чтобы скотч не попадал в рот).",
+                "Корзина сокровищ (10 мин): деревянная ложка, металлическая чашка, силиконовый венчик, мягкая чистая кисть и плотно заклеенная прозрачная баночка с рисом. Постучите ложкой по чашке: «Тук-тук! Звенит!»"
+              ],
+              et: [
+                "Teibi lahtitõmbamine püsti (10 min): kleebi 6–8 maalriteibi riba (painter's tape) tema rinna kõrgusele klaasuksele, keerates ühe otsa kergelt tagasi. Ta hoiab ühe käega klaasist ja tõmbab teise käega ribad pintsetthaardega lahti (jälgi, et teip suhu ei satuks).",
+                "Aardekorv (10 min): puulusikas, metalltopsik, silikoonvispel, puhas pehme pintsel ja kindlalt kinni teibitud läbipaistev purk riisiga. Koputa lusikaga topsile ja võrdle helisid."
+              ]
+            }
           },
           {
             id: "w2-outing", pillar: "outing",
-            title: "Прогулка в Перте: State Library («The Story Place») и WA Museum",
-            skills: "Самостоятельный выбор книг у низких полок, социальное наблюдение, прохладная прогулка в жару.",
-            steps: [
-              "Оба места в Perth Cultural Centre (кондиционер, лифты, комнаты матери и ребёнка, парковка CPP State Library).",
-              "В The Story Place (мезонин State Library of WA, бесплатно) она сможет ползать, вставать у низких книжных полок и изучать картонки. (Занятия Rhyme Time обычно на паузе во время школьных каникул WA, но игровая зона открыта всегда.)",
-              "Загляните на 30 минут в WA Museum Boola Bardip (детям до 15 лет бесплатно) посмотреть на огромного синего кита («Смотри, огромный кит!») и сенсорные уголки Curious Kids."
-            ],
+            title: {
+              ru: "Прогулка в Перте: State Library («The Story Place») и WA Museum",
+              et: "Väljasõit Perthis: State Library («The Story Place») ja WA Museum"
+            },
+            skills: {
+              ru: "Самостоятельный выбор книг у низких полок, социальное наблюдение, прохладная прогулка в жару.",
+              et: "Iseseisev raamatute valimine madalate riiulite juures, teiste laste jälgimine, jahe siseruum kuumal päeval."
+            },
+            steps: {
+              ru: [
+                "Оба места в Perth Cultural Centre (кондиционер, лифты, комнаты матери и ребёнка, парковка CPP State Library).",
+                "В The Story Place (мезонин State Library of WA, бесплатно) она сможет ползать, вставать у низких книжных полок и изучать картонки. (Занятия Rhyme Time обычно на паузе во время школьных каникул WA, но игровая зона открыта всегда.)",
+                "Загляните на 30 минут в WA Museum Boola Bardip (детям до 15 лет бесплатно) посмотреть на огромного синего кита («Смотри, огромный кит!») и сенсорные уголки Curious Kids."
+              ],
+              et: [
+                "Mõlemad asuvad Perth Cultural Centre'is (konditsioneer, liftid, mähkimis- ja imetamistoad, lähim parkla CPP State Library).",
+                "The Story Place (State Library of WA poolkorrus, tasuta): saab pehmel põrandal roomata, madalate riiulite najal seista ja papiraamatuid uurida. (Rhyme Time tunnid on koolivaheajal tavaliselt pausil, kuid mänguala on alati avatud.)",
+                "Astuge 30 minutiks läbi WA Museum Boola Bardipist (alla 15-aastastele tasuta), vaadake hiiglaslikku sinivaala luustikku ja Curious Kids sensoorseid nurki."
+              ]
+            },
             maps: [
-              { label: "State Library of WA", url: "https://www.google.com/maps/search/?api=1&query=State+Library+of+Western+Australia+Perth" },
-              { label: "WA Museum Boola Bardip", url: "https://www.google.com/maps/search/?api=1&query=WA+Museum+Boola+Bardip+Perth" }
+              { label: { ru: "State Library of WA", et: "State Library of WA" }, url: "https://www.google.com/maps/search/?api=1&query=State+Library+of+Western+Australia+Perth" },
+              { label: { ru: "WA Museum Boola Bardip", et: "WA Museum Boola Bardip" }, url: "https://www.google.com/maps/search/?api=1&query=WA+Museum+Boola+Bardip+Perth" }
             ]
           }
         ]
       },
       {
         week: 3,
-        title: "Неделя 3: Приседания у опоры, звукоподражание и логика",
+        title: {
+          ru: "Неделя 3: Приседания у опоры, звукоподражание и логика",
+          et: "Nädal 3: Kükitamine toe najal, loomahääled ja loogika"
+        },
         activities: [
           {
             id: "w3-music", pillar: "music",
-            title: "«Мишка косолапый», мешочек «Кто как говорит?» и первые жесты",
-            skills: "Звукоподражание, диалог-пауза, коммуникативные жесты («пока-пока», указательный жест «вон там!»).",
-            steps: [
-              "Проиграйте потешку с мишкой, доставайте по одной игрушке из мешочка на уровне своего лица и делайте паузу 3–5 секунд для её ответа.",
-              "Убирая игрушку обратно, машите ей «Пока-пока!», а указывая на предметы вокруг, показывайте указательным пальцем: «Вон там!»"
-            ],
+            title: {
+              ru: "«Мишка косолапый», мешочек «Кто как говорит?» и первые жесты",
+              et: "«Miška kosolapõi», loomahäälte kotike ja esimesed žestid"
+            },
+            skills: {
+              ru: "Звукоподражание, диалог-пауза, коммуникативные жесты («пока-пока», указательный жест «вон там!»).",
+              et: "Häälte jäljendamine, vestluspauside ootamine, esimesed žestid (lehvitamine «tadaa / poka-poka» ja sõrmega näitamine)."
+            },
+            steps: {
+              ru: [
+                "Проиграйте потешку с мишкой, доставайте по одной игрушке из мешочка на уровне своего лица и делайте паузу 3–5 секунд для её ответа.",
+                "Убирая игрушку обратно, машите ей «Пока-пока!», а указывая на предметы вокруг, показывайте указательным пальцем: «Вон там!»"
+              ],
+              et: [
+                "Mängi läbi karusalm, võta riidest kotist kordamööda loomi oma näo kõrgusel välja, tee häält ja jäta 3–5 sekundit pausi, et laps saaks vastu häälitseida.",
+                "Looma tagasi kotti pannes lehvitage talle («Пока-пока!» / «Tadaa!») ja pilte näidates osuta nimetissõrmega («Vaata sinna!»)."
+              ]
+            },
             lyrics: [
               {
-                name: "1. «Мишка косолапый»",
-                how: "Шагаем плюшевым мишкой вперевалку, нежно касаемся её лобика на «в лоб!» и весело топаем на «топ!».",
-                text: "Мишка косолапый по лесу идёт,\nШишки собирает, песенки поёт.\nВдруг упала шишка\nПрямо мишке в лоб!\nМишка рассердился\nИ ногою: топ!"
+                name: { ru: "1. «Мишка косолапый»", et: "1. «Мишка косолапый» (karumõmm metsas)" },
+                how: {
+                  ru: "Шагаем плюшевым мишкой вперевалку, нежно касаемся её лобика на «в лоб!» и весело топаем на «топ!».",
+                  et: "Kõnnita mängukaru taarudes, puuduta õrnalt lapse otsaesist sõnal «в лоб!» (käbi kukkus otsaette!) ja tatsa jalaga sõnal «топ!»."
+                },
+                text: "Мишка косолапый по лесу идёт,\nШишки собирает, песенки поёт.\nВдруг упала шишка\nПрямо мишке в лоб!\nМишка рассердился\nИ ногою: топ!",
+                etNote: "Lühidalt: Karu kõnnib metsas, korjab käbisid, äkki kukub käbi otse otsaette, karu saab pahaseks ja lööb jalaga: tops!"
               },
               {
-                name: "2. «Кто как говорит?»",
-                how: "Показывайте игрушки у своих губ и радуйтесь любому ответному звуку малышки!",
-                text: "Собачка: «Гав-гав!»\nКошечка: «Мяу-мяу!»\nКоровка: «Му-у-у!»\nУточка: «Кря-кря!»\n(Машем «Пока-пока!»)"
+                name: { ru: "2. «Кто как говорит?»", et: "2. «Kes kuidas räägib?» (üllatuskotike)" },
+                how: {
+                  ru: "Показывайте игрушки у своих губ и радуйтесь любому ответному звуку малышки!",
+                  et: "Hoia mängulooma oma suu lähedal ja kiida igat häälikut, mille laps vastu teeb:"
+                },
+                text: "Собачка: «Гав-гав!»\nКошечка: «Мяу-мяу!»\nКоровка: «Му-у-у!»\nУточка: «Кря-кря!»\n(Машем «Пока-пока!»)",
+                etNote: "Eesti keeles: koer «auh-auh», kass «njäu-njäu», lehm «muu», part «prääks-prääks»."
               }
             ]
           },
           {
             id: "w3-motor", pillar: "motor",
-            title: "«Присел, поднял и снова встал!» (Controlled Squat-to-Stand)",
-            skills: "Сила бёдер и голеностопа, умение безопасно опускаться из положения стоя (главный навык перед ходьбой!).",
-            steps: [
-              "Пока она стоит у дивана, положите прямо у её ножек любимую игрушку: «Ой, упала! Поднимай!»",
-              "Страхуя сзади, мягко помогите ей согнуть коленки, присесть на корточки (держась одной рукой за диван), взять игрушку и снова подняться. Повторите 4–6 раз."
-            ]
+            title: {
+              ru: "«Присел, поднял и снова встал!» (Controlled Squat-to-Stand)",
+              et: "«Kükita, võta üles ja tõuse taas!» (kontrollitud kükitamine)"
+            },
+            skills: {
+              ru: "Сила бёдер и голеностопа, умение безопасно опускаться из положения стоя (главный навык перед ходьбой!).",
+              et: "Reie- ja hüppeliigese lihaste tugevus, oskus püstiasendist turvaliselt alla laskuda (kõige tähtsam oskus enne iseseisvat kõndimist!)."
+            },
+            steps: {
+              ru: [
+                "Пока она стоит у дивана, положите прямо у её ножек любимую игрушку: «Ой, упала! Поднимай!»",
+                "Страхуя сзади, мягко помогите ей согнуть коленки, присесть на корточки (держась одной рукой за диван), взять игрушку и снова подняться. Повторите 4–6 раз."
+              ],
+              et: [
+                "Kui ta seisab diivani najal, pane lemmikmänguasi kohe tema jalgade juurde põrandale («Oi, kukkus maha! Võta üles!»).",
+                "Julgesta tagant ja aita tal õrnalt põlvi kõverdada, kükki laskuda (ühe käega diivanist kinni hoides), mänguasi haarata ja uuesti püsti tõusta. Korrake 4–6 korda."
+              ]
+            }
           },
           {
             id: "w3-swim", pillar: "swim",
-            title: "Бассейн: спокойное плавание на спинке и «Догони кольцо»",
-            skills: "Расслабление, доверие воде у ушек, активное дотягивание.",
-            steps: [
-              "Положите её затылок себе на плечо, поддерживая спинку на воде 15–30 секунд под спокойную колыбельную («Баю-бай»).",
-              "Затем поиграйте на животике, догоняя и хватая плавающее колечко."
-            ]
+            title: {
+              ru: "Бассейн: спокойное плавание на спинке и «Догони кольцо»",
+              et: "Ujumine: rahulik selili hõljumine ja «Püüa rõngas kinni»"
+            },
+            skills: {
+              ru: "Расслабление, доверие воде у ушек, активное дотягивание.",
+              et: "Lõõgastumine, usaldus vee vastu kõrvade juures, aktiivne ulatamine läbi veetakistuse."
+            },
+            steps: {
+              ru: [
+                "Положите её затылок себе на плечо, поддерживая спинку на воде 15–30 секунд под спокойную колыбельную («Баю-бай»).",
+                "Затем поиграйте на животике, догоняя и хватая плавающее колечко."
+              ],
+              et: [
+                "Toeta tema kukal oma õlale ja hoia selga vees 15–30 sekundit rahuliku unelaulu saatel.",
+                "Seejärel mängige kõhuli vees, püüdes kätte saada ujuvat rõngast või palli."
+              ]
+            }
           },
           {
             id: "w3-sensory", pillar: "sensory",
-            title: "Коробка-копилка (Slot Posting) и сенсорный пакет на стекле стоя",
-            skills: "Осознанное опускание предмета в цель, координация «глаз-рука», работа указательного пальца стоя.",
-            steps: [
-              "Коробка-копилка (10 мин): прорежьте широкую безопасную щель в крышке контейнера и дайте 5–6 крупных не проглатываемых дисков (большие деревянные крышки или силиконовые подставки диаметром более 5 см). Проталкиваем внутрь («Оп! Туда! Бум!») и открываем вместе!",
-              "Сенсорный пакет на окне (5–10 мин): двойной зип-пакет с 3 ст. л. воды (или геля чиа), каплей синего красителя и мягкими фигурками приклейте скотчем по всем 4 сторонам на стеклянную дверь на уровне её груди. Пусть гоняет фигурки пальчиком стоя под вашим присмотром."
-            ]
+            title: {
+              ru: "Коробка-копилка (Slot Posting) и сенсорный пакет на стекле стоя",
+              et: "Piluga «hoiukarp» ja sensoorne geelikott klaasuksel"
+            },
+            skills: {
+              ru: "Осознанное опускание предмета в цель, координация «глаз-рука», работа указательного пальца стоя.",
+              et: "Teadlik eseme lahtilaskmine sihtmärki, silma-käe koordinatsioon ja nimetissõrmega torkamine püsti seistes."
+            },
+            steps: {
+              ru: [
+                "Коробка-копилка (10 мин): прорежьте широкую безопасную щель в крышке контейнера и дайте 5–6 крупных не проглатываемых дисков (большие деревянные крышки или силиконовые подставки диаметром более 5 см). Проталкиваем внутрь («Оп! Туда! Бум!») и открываем вместе!",
+                "Сенсорный пакет на окне (5–10 мин): двойной зип-пакет с 3 ст. л. воды (или геля чиа), каплей синего красителя и мягкими фигурками приклейте скотчем по всем 4 сторонам на стеклянную дверь на уровне её груди. Пусть гоняет фигурки пальчиком стоя под вашим присмотром."
+              ],
+              et: [
+                "Piluga karp (10 min): lõika plastkarbi kaande lai ohutu pilu ja anna lapsele 5–6 suurt allaneelamiskindlat ketast (suured puidust kaaned või silikoonalused läbimõõduga üle 5 cm). Lükake need pilust sisse ja avage koos karp, et kõik välja kallata!",
+                "Sensoorne kott klaasil (5–10 min): pane tugevasse topeltsulguriga kilekotti 3 spl vett (või jahtunud chia-geeli), 2 tilka sinist toiduvärvi ja pehmeid vahtkujundeid. Pigista õhk välja ja kleebi kott kõigist 4 servast tugeva teibiga klaasuksele lapse rinna kõrgusele. Jälgi pidevalt, kuni ta sõrmega kujundeid liigutab."
+              ]
+            }
           },
           {
             id: "w3-outing", pillar: "outing",
-            title: "Прогулка в Перте: AQWA Aquarium (Hillarys Boat Harbour)",
-            skills: "Зрительное слежение, уверенное стояние с опорой у панорамных окон, морской словарик.",
-            steps: [
-              "В AQWA бесплатная парковка у марины, пеленальные комнаты у ресепшена и Touch Pool, лифт в подводный тоннель.",
-              "Дайте ей не только ехать в эргорюкзаке, но и постоять с вашей страховкой у низких стеклянных окон и перил, разглядывая скатов, черепах и ярких рыб («Смотри, большая рыба плывёт! Черепаха!»).",
-              "Бесплатная альтернатива в жару: Art Gallery of WA (AGWA) в центре Перта."
-            ],
+            title: {
+              ru: "Прогулка в Перте: AQWA Aquarium (Hillarys Boat Harbour)",
+              et: "Väljasõit Perthis: AQWA Akvaarium (Hillarys Boat Harbour)"
+            },
+            skills: {
+              ru: "Зрительное слежение, уверенное стояние с опорой у панорамных окон, морской словарик.",
+              et: "Visuaalne jälgimine, kindel seismine suurte klaasakende ääres ja mereelukate avastamine."
+            },
+            steps: {
+              ru: [
+                "В AQWA бесплатная парковка у марины, пеленальные комнаты у ресепшена и Touch Pool, лифт в подводный тоннель.",
+                "Дайте ей не только ехать в эргорюкзаке, но и постоять с вашей страховкой у низких стеклянных окон и перил, разглядывая скатов, черепах и ярких рыб («Смотри, большая рыба плывёт! Черепаха!»).",
+                "Бесплатная альтернатива в жару: Art Gallery of WA (AGWA) в центре Перта."
+              ],
+              et: [
+                "AQWA-s on tasuta parkimine jahisadamas, mähkimisruumid vastuvõtu ja Touch Pooli juures ning lift veealusesse tunnelisse.",
+                "Lisaks kandekotile lase tal sinu julgestusega madalate klaasakende ja käsipuude najal püsti seista ning päris lähedalt raisid, kilpkonni ja värvilisi kalu jälgida.",
+                "Tasuta jahe alternatiiv: Art Gallery of WA (AGWA) Perthi kesklinnas."
+              ]
+            },
             maps: [
-              { label: "AQWA Hillarys", url: "https://www.google.com/maps/search/?api=1&query=AQWA+Aquarium+Hillarys+Perth" },
-              { label: "Art Gallery of WA (бесплатно)", url: "https://www.google.com/maps/search/?api=1&query=Art+Gallery+of+Western+Australia+Perth" }
+              { label: { ru: "AQWA Hillarys", et: "AQWA Hillarys" }, url: "https://www.google.com/maps/search/?api=1&query=AQWA+Aquarium+Hillarys+Perth" },
+              { label: { ru: "Art Gallery of WA (бесплатно)", et: "Art Gallery of WA (tasuta)" }, url: "https://www.google.com/maps/search/?api=1&query=Art+Gallery+of+Western+Australia+Perth" }
             ]
           }
         ]
       },
       {
         week: 4,
-        title: "Неделя 4: Первые шаги с толкателем, оркестр и река",
+        title: {
+          ru: "Неделя 4: Первые шаги с толкателем, оркестр и река",
+          et: "Nädal 4: Esimesed sammud lükkekorviga, koduorkester ja jõgi"
+        },
         activities: [
           {
             id: "w4-music", pillar: "music",
-            title: "«Пальчик-мальчик» и домашний оркестр с танцами у опоры",
-            skills: "Подвижность каждого пальчика, чувство ритма, баланс в танце стоя, пение и лепет.",
-            steps: [
-              "Сделайте пальчиковую гимнастику на обеих ручках, затем дайте ей два маракаса или две деревянные ложки и потанцуйте стоя у дивана под ритмичные русские песенки!"
-            ],
+            title: {
+              ru: "«Пальчик-мальчик» и домашний оркестр с танцами у опоры",
+              et: "«Paltšik-maltšik» sõrmemäng ja koduorkester koos tantsuga"
+            },
+            skills: {
+              ru: "Подвижность каждого пальчика, чувство ритма, баланс в танце стоя, пение и лепет.",
+              et: "Üksikute sõrmede liikuvus, rütmitunne, tasakaal püsti tantsides ja muusika saatel häälitsemine."
+            },
+            steps: {
+              ru: [
+                "Сделайте пальчиковую гимнастику на обеих ручках, затем дайте ей два маракаса или две деревянные ложки и потанцуйте стоя у дивана под ритмичные русские песенки!"
+              ],
+              et: [
+                "Tehke sõrmesalm mõlema käega, seejärel andke talle kaks kõristit või kaks puulusikat ja tantsige diivani najal lõbusate laulude saatel!"
+              ]
+            },
             lyrics: [
               {
-                name: "1. «Пальчик-мальчик»",
-                how: "Мягко шевелим каждый пальчик по очереди от большого к мизинцу на правой и левой ручке.",
-                text: "Пальчик-мальчик, где ты был?\nС этим братцем в лес ходил,\nС этим братцем щи варил,\nС этим братцем кашу ел,\nС этим братцем песни пел!"
+                name: { ru: "1. «Пальчик-мальчик»", et: "1. «Пальчик-мальчик» (sõrmesalm)" },
+                how: {
+                  ru: "Мягко шевелим каждый пальчик по очереди от большого к мизинцу на правой и левой ручке.",
+                  et: "Liiguta õrnalt kordamööda iga sõrme pöidlast väikese sõrmeni mõlemal käel."
+                },
+                text: "Пальчик-мальчик, где ты был?\nС этим братцем в лес ходил,\nС этим братцем щи варил,\nС этим братцем кашу ел,\nС этим братцем песни пел!",
+                etNote: "Eesti vaste: «Pöial-Liisi / see sõrm läks metsa, see keetis suppi, see sõi putru, see laulis laulu!»"
               },
               {
-                name: "2. Домашний оркестр у дивана",
-                how: "Включайте и стучите ложками или маракасами в ритм, пританцовывая стоя:",
-                text: "• «В траве сидел кузнечик»\n• «Два весёлых гуся»\n• Екатерина Железнова («Музыка с мамой»: «У жирафа пятна», «Топ-топ»)"
+                name: { ru: "2. Домашний оркестр у дивана", et: "2. Koduorkester diivani najal" },
+                how: {
+                  ru: "Включайте и стучите ложками или маракасами в ритм, пританцовывая стоя:",
+                  et: "Pane mängima ja koputage lusikate või kõristitega rütmis kaasa:"
+                },
+                text: "• «В траве сидел кузнечик»\n• «Два весёлых гуся»\n• Екатерина Железнова («Музыка с мамой»: «У жирафа пятна», «Топ-топ»)",
+                etNote: "Võib lisada ka eesti lastelaule (nt «Põdra maja», «Rongisõit»)."
               }
             ]
           },
           {
             id: "w4-motor", pillar: "motor",
-            title: "«Толкаем тяжёлую корзину» и весёлые игры у зеркала",
-            skills: "Безопасная тренировка шагов вперёд, сила ног, осознание своего отражения.",
-            steps: [
-              "Корзина-толкатель (5–10 мин): положите в прочную низкую пластиковую корзину для белья 2–3 тяжёлые книги или полотенца (чтобы не опрокидывалась и медленно скользила по ковру). Помогите дочке толкать её стоя вперёд: «Топ-топ! Какая сильная, сама шагает!»",
-              "Игры у низкого зеркала (10 мин): называйте части лица («Где носик? Вот носик! Где глазки?»), покажите игрушку за её плечом в отражении, чтобы она обернулась её искать."
-            ]
+            title: {
+              ru: "«Толкаем тяжёлую корзину» и весёлые игры у зеркала",
+              et: "«Lükkame raskemat pesukorvi» ja peeglimängud"
+            },
+            skills: {
+              ru: "Безопасная тренировка шагов вперёд, сила ног, осознание своего отражения.",
+              et: "Turvaline sammude harjutamine (parem ja stabiilsem kui kerged käimistoolid!), jalgade jõud ja peegelpildi mõistmine."
+            },
+            steps: {
+              ru: [
+                "Корзина-толкатель (5–10 мин): положите в прочную низкую пластиковую корзину для белья 2–3 тяжёлые книги или полотенца (чтобы не опрокидывалась и медленно скользила по ковру). Помогите дочке толкать её стоя вперёд: «Топ-топ! Какая сильная, сама шагает!»",
+                "Игры у низкого зеркала (10 мин): называйте части лица («Где носик? Вот носик! Где глазки?»), покажите игрушку за её плечом в отражении, чтобы она обернулась её искать."
+              ],
+              et: [
+                "Raskendatud pesukorv (5–10 min): pane tugevasse madalasse plastist pesukorvi 2–3 paksu raamatut või rätikut, et korv ei läheks ümber ja libiseks vaibal aeglaselt. Aita tal korvist kinni hoides ettepoole samme teha!",
+                "Peeglimäng (10 min): nimetage madala peegli ees näoosi («Kus on nina? Kus on silmad?»). Hoia mänguasja tema õla taga peegelpildis ja vaata, kas ta pöörab ümber seda otsima!"
+              ]
+            }
           },
           {
             id: "w4-swim", pillar: "swim",
-            title: "Бассейн: «Маленький скалолаз» у бортика и «Столкни игрушку»",
-            skills: "Сила рук, перенос веса на одну руку, уверенность в воде.",
-            steps: [
-              "Поддерживая её корпус, дайте ей держаться обеими руками за бортик бассейна.",
-              "Положите плавающую игрушку на край бортика, чтобы она потянулась одной рукой и столкнула её в воду: «Толкни! Бульк!»"
-            ]
+            title: {
+              ru: "Бассейн: «Маленький скалолаз» у бортика и «Столкни игрушку»",
+              et: "Ujumine: «Väike ronija» serva ääres ja mänguasja vette lükkamine"
+            },
+            skills: {
+              ru: "Сила рук, перенос веса на одну руку, уверенность в воде.",
+              et: "Käte haardejõud, raskuse hoidmine ühel käel, enesekindlus vees."
+            },
+            steps: {
+              ru: [
+                "Поддерживая её корпус, дайте ей держаться обеими руками за бортик бассейна.",
+                "Положите плавающую игрушку на край бортика, чтобы она потянулась одной рукой и столкнула её в воду: «Толкни! Бульк!»"
+              ],
+              et: [
+                "Toetades teda täielikult kerest, lase tal mõlema käega basseini servast kinni hoida.",
+                "Pane ujuv mänguasi basseini servale, et ta ulatuks ühe käega ja lükkaks selle sulpsuga vette."
+              ]
+            }
           },
           {
             id: "w4-sensory", pillar: "sensory",
-            title: "Съедобное рисование йогуртом или пюре (стоя или в стульчике)",
-            skills: "Сенсорная открытость (профилактика избирательности в еде), работа указательного пальца и творчество.",
-            steps: [
-              "Смешайте греческий йогурт в 3 мисочках с пюре черники, манго/тыквы и свёклы/малины (безмолочный вариант: банан, авокадо и овсяное пюре).",
-              "Выложите капли на столик стульчика или на большой противень на низком столике (можно рисовать стоя!). Покажите, как проводить полоски пальчиком: «Смотри, полосочка! Вкусное!»"
-            ]
+            title: {
+              ru: "Съедобное рисование йогуртом или пюре (стоя или в стульчике)",
+              et: "Söödav näpuvärvimine jogurti või püreega (püsti või toolis)"
+            },
+            skills: {
+              ru: "Сенсорная открытость (профилактика избирательности в еде), работа указательного пальца и творчество.",
+              et: "Avatus uutele tekstuuridele (aitab vältida toiduvalivust), nimetissõrme töö ja loovus."
+            },
+            steps: {
+              ru: [
+                "Смешайте греческий йогурт в 3 мисочках с пюре черники, манго/тыквы и свёклы/малины (безмолочный вариант: банан, авокадо и овсяное пюре).",
+                "Выложите капли на столик стульчика или на большой противень на низком столике (можно рисовать стоя!). Покажите, как проводить полоски пальчиком: «Смотри, полосочка! Вкусное!»"
+              ],
+              et: [
+                "Sega 3 väikeses kausis maitsestamata Kreeka jogurt looduslike püreedega: mustikas (lilla), mango või kõrvits (kollane), peet või vaarikas (roosa). Piimavaba variant: banaan, avokaado ja kaerapüree.",
+                "Pane täpid söögitooli lauale või suurele ahjuplaadile madalal laual (saab joonistada ka püsti seistes!). Näita ette, kuidas ühe sõrmega triipe tõmmata, ja lõpeta sooja vanniga."
+              ]
+            }
           },
           {
             id: "w4-outing", pillar: "outing",
-            title: "Прогулка в Перте: Matilda Bay Reserve (Swan River)",
-            skills: "Наблюдение за птицами, ходьба у парковых скамеек, прохладная вода и песок.",
-            steps: [
-              "Приезжайте на Matilda Bay Reserve (Crawley, под Kings Park) в 8:00–9:30 утра, пока на реке прохладно. Рядом Bayside Kitchen и Matilda Bay Tea House.",
-              "Понаблюдайте за чёрными лебедями и пеликанами («Смотри, чёрный лебедь!»), походите вдоль низкой скамейки, помочите ножки в спокойной воде и потрогайте прохладный песок под присмотром.",
-              "Запасной вариант в жару 35°C+: Scitech Discoverland (West Perth), закрытая игровая зона 0–6 лет с водными столиками и низкими станциями для ползунков и начинающих ходить малышей."
-            ],
+            title: {
+              ru: "Прогулка в Перте: Matilda Bay Reserve (Swan River)",
+              et: "Väljasõit Perthis: Matilda Bay Reserve (Swan River)"
+            },
+            skills: {
+              ru: "Наблюдение за птицами, ходьба у парковых скамеек, прохладная вода и песок.",
+              et: "Lindude vaatlemine, pargipinkide najal kõndimine, jahe jõevesi ja liiv."
+            },
+            steps: {
+              ru: [
+                "Приезжайте на Matilda Bay Reserve (Crawley, под Kings Park) в 8:00–9:30 утра, пока на реке прохладно. Рядом Bayside Kitchen и Matilda Bay Tea House.",
+                "Понаблюдайте за чёрными лебедями и пеликанами («Смотри, чёрный лебедь!»), походите вдоль низкой скамейки, помочите ножки в спокойной воде и потрогайте прохладный песок под присмотром.",
+                "Запасной вариант в жару 35°C+: Scitech Discoverland (West Perth), закрытая игровая зона 0–6 лет с водными столиками и низкими станциями для ползунков и начинающих ходить малышей."
+              ],
+              et: [
+                "Mine Matilda Bay Reserve'i (Crawley, Kings Parki all) hommikul kell 8:00–9:30, kuni õhk on jahe ja vesi rahulik. Lähedal on Bayside Kitchen ja Matilda Bay Tea House.",
+                "Vaadake musti luiki ja pelikane, lase tal madala pargipingi najal kõndida, kasta varbad rahulikku jõevette ja katsu järelevalve all kuiva liiva.",
+                "Kuumavarjend (35°C+): Scitech Discoverland (West Perth), kinnine 0–6-aastaste mänguala veelaudade ja madalate tegelusaladega."
+              ]
+            },
             maps: [
-              { label: "Matilda Bay Reserve", url: "https://www.google.com/maps/search/?api=1&query=Matilda+Bay+Reserve+Crawley+Perth" },
-              { label: "Scitech Discoverland (в жару)", url: "https://www.google.com/maps/search/?api=1&query=Scitech+West+Perth" }
+              { label: { ru: "Matilda Bay Reserve", et: "Matilda Bay Reserve" }, url: "https://www.google.com/maps/search/?api=1&query=Matilda+Bay+Reserve+Crawley+Perth" },
+              { label: { ru: "Scitech Discoverland (в жару)", et: "Scitech Discoverland (kuuma ilmaga)" }, url: "https://www.google.com/maps/search/?api=1&query=Scitech+West+Perth" }
             ]
           }
         ]
@@ -899,36 +1283,64 @@
 
     const TIPS = [
       {
-        title: "1. Поддержка ранней ходьбы",
-        bullets: [
-          "Максимально много времени босиком дома: голая стопа даёт мозгу точные сигналы о равновесии и правильно формирует свод стопы.",
-          "Не водите за поднятые вверх ручки: полезнее ходьба вдоль дивана, приседания за игрушкой, переход между опорами и толкание утяжелённой корзины.",
-          "Обувь понадобится только для первых шагов на улице (мягкая гнущаяся подошва, широкий носок)."
-        ]
+        title: { ru: "1. Поддержка ранней ходьбы", et: "1. Varajase kõndimise turvaline toetamine" },
+        bullets: {
+          ru: [
+            "Максимально много времени босиком дома: голая стопа даёт мозгу точные сигналы о равновесии и правильно формирует свод стопы.",
+            "Не водите за поднятые вверх ручки: полезнее ходьба вдоль дивана, приседания за игрушкой, переход между опорами и толкание утяжелённой корзины.",
+            "Обувь понадобится только для первых шагов на улице (мягкая гнущаяся подошва, широкий носок)."
+          ],
+          et: [
+            "Kodus võimalikult palju paljajalu: paljas jalatald annab ajule täpse tasakaaluinfo ja aitab jalavõlvil õigesti areneda.",
+            "Ära kõnnita last üles tõstetud kätest hoides: palju kasulikum on diivani najal kõndimine, kükitamine, üleminek ühelt toelt teisele ja raskendatud pesukorvi lükkamine.",
+            "Esimesi jalanõusid on vaja alles õues kõndimiseks (väga pehme painduv tald ja lai varbaosa)."
+          ]
+        }
       },
       {
-        title: "2. Русский язык в Австралии",
-        bullets: [
-          "Расширяйте её «мама» и лепет в короткие фразы: «Да, я мама! Мама рядом! Хочешь мячик?»",
-          "5 минут русских картонок перед сном: Агния Барто («Игрушки»), Владимир Сутеев, короткие стихи Чуковского, книжки с окошками.",
-          "Аудио без экранов: Екатерина и Сергей Железновы («Музыка с мамой») и русские народные потешки."
-        ]
+        title: { ru: "2. Русский язык (и двуязычие в семье)", et: "2. Kõne ja mitmekeelsus peres" },
+        bullets: {
+          ru: [
+            "Расширяйте её «мама» и лепет в короткие фразы: «Да, я мама! Мама рядом! Хочешь мячик?»",
+            "5 минут картонных книжек перед сном: Агния Барто («Игрушки»), Владимир Сутеев, короткие стихи Чуковского, книжки с окошками.",
+            "Аудио без экранов: Екатерина и Сергей Железновы («Музыка с мамой») и народные потешки."
+          ],
+          et: [
+            "Laienda tema esimesi sõnu ja silpe lühikesteks lauseteks: kui ta ütleb «mama», vasta näiteks «Jah, emme on siin! Kas soovid palli?».",
+            "Kui üks vanem räägib järjepidevalt vene keeles ja teine eesti keeles (OPOL-meetod), omandab beebi mõlemad keeled täiesti loomulikult!",
+            "5 minutit papiraamatuid enne und ja ekraanivaba muusika päeval arendavad sõnavara kiiresti."
+          ]
+        }
       },
       {
-        title: "3. Безопасность дома и лето в Перте",
-        bullets: [
-          "Раз дочка уже встаёт у кроватки, опустите дно кроватки на самый нижний уровень, закрепите неустойчивую мебель и уберите скатерти.",
-          "Тест втулки от туалетной бумаги: каждая игрушка должна быть шире втулки, без мелких деталей.",
-          "В парки Перта лучше выходить до 9:30 утра (или после 16:30), не накрывая коляску плотной пелёнкой наглухо."
-        ]
+        title: { ru: "3. Безопасность дома и лето в Перте", et: "3. Kodune ohutus ja Perthi suvi" },
+        bullets: {
+          ru: [
+            "Раз дочка уже встаёт у кроватки, опустите дно кроватки на самый нижний уровень, закрепите неустойчивую мебель и уберите скатерти.",
+            "Тест втулки от туалетной бумаги: каждая игрушка должна быть шире втулки, без мелких деталей.",
+            "В парки Перта лучше выходить до 9:30 утра (или после 16:30), не накрывая коляску плотной пелёнкой наглухо."
+          ],
+          et: [
+            "Kuna ta juba tõuseb voodi najal püsti, lase võrevoodi põhi kõige madalamale tasemele, kinnita ebastabiilne mööbel ja eemalda laudlinad.",
+            "WC-paberi rulli test: iga mänguasi peab olema piisavalt suur, et see ei mahuks papprullist läbi, ning ilma lahtiste pisidetailideta.",
+            "Perthi suvel mine parkidesse enne kella 9:30 (või pärast 16:30) ja ära kata vankrit tiheda tekiga umbselt kinni."
+          ]
+        }
       },
       {
-        title: "4. Группы для малышей в Перте",
-        bullets: [
-          "Better Beginnings Baby Rhyme Time (бесплатно в районных библиотеках в учебные четверти).",
-          "Baby Sensory Perth (0–13 мес) и Little Play (Maylands и Canning Vale, группы 6–12 мес для ползунков).",
-          "Годовой абонемент в Perth Zoo для прохладных утренних прогулок."
-        ]
+        title: { ru: "4. Группы для малышей в Перте", et: "4. Beebigrupid Perthis" },
+        bullets: {
+          ru: [
+            "Better Beginnings Baby Rhyme Time (бесплатно в районных библиотеках в учебные четверти).",
+            "Baby Sensory Perth (0–13 мес) и Little Play (Maylands и Canning Vale, группы 6–12 мес для ползунков).",
+            "Годовой абонемент в Perth Zoo для прохладных утренних прогулок."
+          ],
+          et: [
+            "Better Beginnings Baby Rhyme Time (tasuta kohalikes raamatukogudes kooliveerandite ajal).",
+            "Baby Sensory Perth (0–13 kuud) ja Little Play (Maylands ja Canning Vale, roomajate grupid 6–12 kuud).",
+            "Perth Zoo aastapilet tasub kiiresti ära jahedateks hommikusteks jalutuskäikudeks."
+          ]
+        }
       }
     ];
 
@@ -943,12 +1355,9 @@
       const params = new URLSearchParams(hash);
       let key = params.get("k") || "";
       if (key.length < 24) {
-        const saved = localStorage.getItem("baby_plan_last_sync_key");
-        if (saved && saved.length >= 24) {
-          key = saved;
-        } else {
-          key = randomSyncKey();
-        }
+        let saved = "";
+        try { saved = localStorage.getItem("baby_plan_last_sync_key") || ""; } catch (e) {}
+        key = saved.length >= 24 ? saved : randomSyncKey();
         window.history.replaceState(null, "", "#k=" + encodeURIComponent(key));
       }
       try { localStorage.setItem("baby_plan_last_sync_key", key); } catch (e) {}
@@ -957,6 +1366,13 @@
 
     const SYNC_KEY = getSyncKeyFromUrl();
     const LOCAL_CACHE_KEY = "baby_plan_state_" + SYNC_KEY;
+    const LANG_STORAGE_KEY = "baby_plan_lang";
+
+    let lang = "ru";
+    try {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      if (savedLang === "et" || savedLang === "ru") lang = savedLang;
+    } catch (e) {}
 
     let state = {
       completed: {},
@@ -968,25 +1384,31 @@
     };
     let ui = {
       activeTab: "all",
-      expanded: {}
+      expanded: {},
+      syncMode: "saving",
+      syncKeyName: "syncLoading"
     };
 
     let saveTimer = null;
     let isSyncing = false;
 
-    function setSyncStatus(mode, text) {
+    function t() { return I18N[lang]; }
+
+    function setSyncStatus(mode, keyName) {
+      ui.syncMode = mode;
+      ui.syncKeyName = keyName;
       const dot = document.getElementById("syncDot");
       const label = document.getElementById("syncText");
       dot.className = "sync-dot" + (mode === "saving" ? " saving" : mode === "offline" ? " offline" : "");
-      label.textContent = text;
+      label.textContent = t()[keyName];
     }
 
     function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove("show"), 2400);
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     function loadLocal() {
@@ -1047,8 +1469,8 @@
               state.customTitles[id] = rTitles[id] || "";
               changed = true;
             }
-          } else {
-            if (idInCompleted(k, rCompleted) && !!state.completed[k] !== !!rCompleted[k]) {
+          } else if (Object.prototype.hasOwnProperty.call(rCompleted, k)) {
+            if (!!state.completed[k] !== !!rCompleted[k]) {
               state.completed[k] = !!rCompleted[k];
               changed = true;
             }
@@ -1069,19 +1491,12 @@
       return changed;
     }
 
-    function idInCompleted(k, obj) {
-      return Object.prototype.hasOwnProperty.call(obj, k);
-    }
-
     async function pullFromCloud(silent = false) {
-      if (!silent) setSyncStatus("saving", "Синхронизация...");
+      if (!silent) setSyncStatus("saving", "syncLoading");
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/baby_plan_state?select=state,updated_at`, {
           method: "GET",
-          headers: {
-            "apikey": SUPABASE_KEY,
-            "x-sync-key": SYNC_KEY
-          }
+          headers: { "apikey": SUPABASE_KEY, "x-sync-key": SYNC_KEY }
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const rows = await res.json();
@@ -1089,9 +1504,9 @@
           const changed = mergeRemoteState(rows[0].state);
           if (changed) render();
         }
-        setSyncStatus("ok", "Синхронизировано");
+        setSyncStatus("ok", "syncOk");
       } catch (e) {
-        setSyncStatus("offline", "Офлайн");
+        setSyncStatus("offline", "syncOffline");
       }
     }
 
@@ -1101,7 +1516,7 @@
         return;
       }
       isSyncing = true;
-      setSyncStatus("saving", "Сохранение...");
+      setSyncStatus("saving", "syncSaving");
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/baby_plan_state`, {
           method: "POST",
@@ -1111,15 +1526,12 @@
             "Prefer": "resolution=merge-duplicates,return=minimal",
             "x-sync-key": SYNC_KEY
           },
-          body: JSON.stringify({
-            sync_key: SYNC_KEY,
-            state: state
-          })
+          body: JSON.stringify({ sync_key: SYNC_KEY, state: state })
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        setSyncStatus("ok", "Синхронизировано");
+        setSyncStatus("ok", "syncOk");
       } catch (e) {
-        setSyncStatus("offline", "Офлайн");
+        setSyncStatus("offline", "syncOffline");
       } finally {
         isSyncing = false;
       }
@@ -1128,7 +1540,7 @@
     function schedulePush(delay = 350) {
       saveLocal();
       clearTimeout(saveTimer);
-      setSyncStatus("saving", "Сохранение...");
+      setSyncStatus("saving", "syncSaving");
       saveTimer = setTimeout(pushToCloud, delay);
     }
 
@@ -1144,22 +1556,56 @@
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function renderChrome() {
+      const tr = t();
+      document.documentElement.lang = lang;
+      document.title = tr.pageTitle;
+      document.getElementById("heroBadges").innerHTML = tr.badges.map(b => `<span class="badge">${esc(b)}</span>`).join("");
+      document.getElementById("heroTitle").textContent = tr.heroTitle;
+      document.getElementById("heroSub").textContent = tr.heroSub;
+      document.getElementById("btnLangRu").classList.toggle("active", lang === "ru");
+      document.getElementById("btnLangEt").classList.toggle("active", lang === "et");
+      setSyncStatus(ui.syncMode, ui.syncKeyName);
+
+      document.getElementById("swimLabel").textContent = tr.swimLabel;
+      const sel = document.getElementById("swimDaySelect");
+      sel.innerHTML = tr.days.map((d, i) => `<option value="${i}">${esc(d)}</option>`).join("");
+      sel.value = String(state.swimDayIndex);
+
+      document.getElementById("refreshBtn").textContent = tr.refreshBtn;
+      document.getElementById("copyLinkBtn").textContent = tr.copyLinkBtn;
+      document.getElementById("footerNote").innerHTML = tr.footerHtml;
+
+      const tabOrder = ["all", "1", "2", "3", "4", "tips"];
+      const tabBar = document.getElementById("tabBar");
+      tabBar.innerHTML = "";
+      tabOrder.forEach(key => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab" + (String(ui.activeTab) === key ? " active" : "");
+        btn.textContent = tr.tabs[key];
+        btn.addEventListener("click", () => {
+          ui.activeTab = key;
+          render();
+        });
+        tabBar.appendChild(btn);
+      });
+    }
+
     function updateProgress() {
       const total = WEEKS.reduce((acc, w) => acc + w.activities.length, 0);
       const done = WEEKS.reduce((acc, w) => acc + w.activities.filter(a => state.completed[a.id]).length, 0);
       const pct = Math.round((done / total) * 100);
-      document.getElementById("progressLabel").textContent = `Выполнено ${done} из ${total} дней`;
+      document.getElementById("progressLabel").textContent = t().progressText(done, total);
       document.getElementById("progressPct").textContent = `${pct}%`;
       document.getElementById("progressBar").style.width = `${pct}%`;
     }
 
     function render() {
+      renderChrome();
       updateProgress();
-      document.getElementById("swimDaySelect").value = String(state.swimDayIndex);
-      document.querySelectorAll(".tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === String(ui.activeTab));
-      });
 
+      const tr = t();
       const container = document.getElementById("contentArea");
       container.innerHTML = "";
 
@@ -1170,8 +1616,8 @@
           const card = document.createElement("section");
           card.className = "tip-card";
           card.innerHTML = `
-            <h3>${esc(sec.title)}</h3>
-            <ul>${sec.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+            <h3>${esc(sec.title[lang])}</h3>
+            <ul>${sec.bullets[lang].map(b => `<li>${esc(b)}</li>`).join("")}</ul>
           `;
           grid.appendChild(card);
         });
@@ -1191,17 +1637,20 @@
         sec.className = "week-section";
         sec.innerHTML = `
           <div class="week-head">
-            <h2>${esc(weekObj.title)}</h2>
-            <span class="week-count">${weekDone} / 5 готово</span>
+            <h2>${esc(weekObj.title[lang])}</h2>
+            <span class="week-count">${esc(tr.weekCount(weekDone))}</span>
           </div>
         `;
 
         ordered.forEach((act, dayIdx) => {
-          const dayName = DAY_NAMES[dayIdx];
-          const meta = PILLAR_META[act.pillar];
+          const dayName = tr.days[dayIdx];
+          const pInfo = tr.pillars[act.pillar];
+          const pColor = PILLAR_COLORS[act.pillar];
           const isDone = !!state.completed[act.id];
           const isOpen = !!ui.expanded[act.id];
-          const title = state.customTitles[act.id] || act.title;
+          const defaultTitle = act.title[lang];
+          const customTitle = state.customTitles[act.id] || "";
+          const title = customTitle || defaultTitle;
           const note = state.notes[act.id] || "";
 
           const card = document.createElement("article");
@@ -1213,7 +1662,7 @@
           const checkBtn = document.createElement("button");
           checkBtn.type = "button";
           checkBtn.className = "check-btn" + (isDone ? " checked" : "");
-          checkBtn.setAttribute("aria-label", `Отметить ${dayName}`);
+          checkBtn.setAttribute("aria-label", dayName);
           checkBtn.setAttribute("aria-pressed", String(isDone));
           if (isDone) {
             checkBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>`;
@@ -1232,12 +1681,12 @@
             <div class="day-meta">
               <span class="day-name">${esc(dayName)}</span>
               <span class="pillar-chip">
-                <span class="pillar-dot" style="background:${meta.color};"></span>
-                <span>${esc(meta.label)}</span>
+                <span class="pillar-dot" style="background:${pColor};"></span>
+                <span>${esc(pInfo.label)}</span>
               </span>
-              <span style="color:var(--muted);">${esc(meta.duration)}</span>
-              ${isDone ? `<span class="done-chip">Готово</span>` : ""}
-              ${note.trim() ? `<span class="note-indicator">• Заметка</span>` : ""}
+              <span style="color:var(--muted);">${esc(pInfo.duration)}</span>
+              ${isDone ? `<span class="done-chip">${esc(tr.doneChip)}</span>` : ""}
+              ${note.trim() ? `<span class="note-indicator">${esc(tr.noteChip)}</span>` : ""}
             </div>
             <div class="day-title">${esc(title)}</div>
           `;
@@ -1249,7 +1698,6 @@
           const chevBtn = document.createElement("button");
           chevBtn.type = "button";
           chevBtn.className = "chev-btn" + (isOpen ? " open" : "");
-          chevBtn.setAttribute("aria-label", isOpen ? "Свернуть" : "Раскрыть");
           chevBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 8 10 12 14 8"></polyline></svg>`;
           chevBtn.addEventListener("click", () => {
             ui.expanded[act.id] = !ui.expanded[act.id];
@@ -1269,9 +1717,10 @@
               <div class="lyrics-grid">
                 ${act.lyrics.map(l => `
                   <div class="lyric-box">
-                    <div class="lyric-name">${esc(l.name)}</div>
-                    <div class="lyric-how">${esc(l.how)}</div>
+                    <div class="lyric-name">${esc(l.name[lang])}</div>
+                    <div class="lyric-how">${esc(l.how[lang])}</div>
                     <div class="lyric-verse">${esc(l.text)}</div>
+                    ${lang === "et" && l.etNote ? `<div class="lyric-et-note">${esc(l.etNote)}</div>` : ""}
                   </div>
                 `).join("")}
               </div>
@@ -1281,27 +1730,27 @@
               <div class="maps-row">
                 ${act.maps.map(m => `
                   <a class="map-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">
-                    📍 ${esc(m.label)} (Карта)
+                    📍 ${esc(m.label[lang])} ${esc(tr.mapSuffix)}
                   </a>
                 `).join("")}
               </div>
             ` : "";
 
             detail.innerHTML = `
-              <div class="skills-line"><strong>Что развивает:</strong> ${esc(act.skills)}</div>
+              <div class="skills-line"><strong>${esc(tr.skillsLabel)}</strong> ${esc(act.skills[lang])}</div>
               <ul class="steps-list">
-                ${act.steps.map(s => `<li>${esc(s)}</li>`).join("")}
+                ${act.steps[lang].map(s => `<li>${esc(s)}</li>`).join("")}
               </ul>
               ${lyricsHtml}
               ${mapsHtml}
               <div class="edit-grid">
                 <div class="field">
-                  <label>Заметка / реакция малышки</label>
-                  <input type="text" data-note="${act.id}" value="${esc(note)}" placeholder="Например: смеялась, сказала мама..." />
+                  <label>${esc(tr.noteLabel)}</label>
+                  <input type="text" data-note="${act.id}" value="${esc(note)}" placeholder="${esc(tr.notePlaceholder)}" />
                 </div>
                 <div class="field">
-                  <label>Своё название (если хотите заменить)</label>
-                  <input type="text" data-title="${act.id}" value="${esc(title)}" />
+                  <label>${esc(tr.titleLabel)}</label>
+                  <input type="text" data-title="${act.id}" value="${esc(customTitle)}" placeholder="${esc(defaultTitle)}" />
                 </div>
               </div>
             `;
@@ -1316,7 +1765,7 @@
               state.customTitles[act.id] = e.target.value;
               state.timestamps["t:" + act.id] = Date.now();
               const tEl = row.querySelector(".day-title");
-              if (tEl) tEl.textContent = e.target.value || act.title;
+              if (tEl) tEl.textContent = e.target.value || defaultTitle;
               schedulePush(600);
             });
 
@@ -1330,9 +1779,10 @@
       });
     }
 
-    document.querySelectorAll(".tab").forEach(btn => {
+    document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        ui.activeTab = btn.dataset.tab;
+        lang = btn.dataset.lang;
+        try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
         render();
       });
     });
@@ -1346,16 +1796,16 @@
 
     document.getElementById("refreshBtn").addEventListener("click", async () => {
       await pullFromCloud(false);
-      showToast("Синхронизировано");
+      showToast(t().toastSynced);
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
       const url = window.location.href;
       try {
         await navigator.clipboard.writeText(url);
-        showToast("Личная ссылка скопирована!");
+        showToast(t().toastCopied);
       } catch (e) {
-        prompt("Скопируйте вашу личную ссылку:", url);
+        prompt(t().copyPrompt, url);
       }
     });
 
