@@ -1,0 +1,17 @@
+{
+  "name": "План развития малышки (8–9 мес)",
+  "short_name": "План малышки",
+  "description": "4-недельная программа развития на русском языке с синхронизацией между устройствами",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#2C5E5A",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2C5E5A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="План малышки" />
+  <title>План развития на 4 недели (8–9 месяцев)</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --surface: #F4EFE7;
+      --border: #E6DDD1;
+      --text: #262C2E;
+      --muted: #616D71;
+      --primary: #2C5E5A;
+      --primary-light: #E8F2F0;
+      --accent: #C97B63;
+      --success: #2F7D57;
+      --success-soft: #E9F6EF;
+      --warn: #B87B1F;
+      --shadow: 0 2px 10px rgba(38, 44, 46, 0.05);
+      --c-music: #C97B63;
+      --c-motor: #3B8269;
+      --c-swim: #2F7FA3;
+      --c-sensory: #C48E24;
+      --c-outing: #7756A4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      font-size: 15px;
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 32px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #2C5E5A 0%, #3E7B75 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(44, 94, 90, 0.16);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+    .hero h1 {
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: #E3F0EE;
+    }
+
+    /* Sync status pill */
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8FF0B8;
+    }
+    .sync-dot.saving { background: #FFD67A; }
+    .sync-dot.offline { background: #FFB4A2; }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #A7F3C8;
+      transition: width 0.3s ease;
+    }
+
+    /* Action Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .toolbar label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    select, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-ghost {
+      background: var(--card);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Week Section */
+    .week-section {
+      margin-bottom: 20px;
+    }
+    .week-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 2px 10px;
+    }
+    .week-head h2 {
+      font-family: Georgia, Cambria, serif;
+      font-size: 17px;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+    .week-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Day Card */
+    .day-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .day-card.done {
+      border-color: #9ED5B7;
+      background: #FCFDFC;
+    }
+    .day-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 13px;
+    }
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 2px solid #C8BEB0;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .check-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+    .day-summary {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    .day-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    .day-name {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+    }
+    .pillar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .pillar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .done-chip {
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+    .note-indicator {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .day-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .day-card.done .day-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .chev-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .chev-btn.open { transform: rotate(180deg); }
+
+    /* Detail Area */
+    .day-detail {
+      border-top: 1px solid var(--border);
+      background: #FDFBF8;
+      padding: 13px 15px 15px;
+    }
+    .skills-line {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+    .skills-line strong { color: var(--primary); }
+    .steps-list {
+      margin-left: 18px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .steps-list li { margin-bottom: 6px; }
+
+    /* Lyrics grid */
+    .lyrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    @media (min-width: 640px) {
+      .lyrics-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .lyric-box {
+      background: #FFFFFF;
+      border: 1.5px dashed #E2B8A8;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .lyric-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #9C4932;
+      margin-bottom: 4px;
+    }
+    .lyric-how {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .lyric-verse {
+      font-family: Georgia, Cambria, serif;
+      font-size: 14px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      padding-left: 10px;
+      border-left: 3px solid #E5B4A3;
+      color: #2B2422;
+    }
+
+    /* Map links */
+    .maps-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #F1ECFA;
+      color: #593E80;
+      border: 1px solid #D8CBEF;
+    }
+
+    /* Notes inputs */
+    .edit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 640px) {
+      .edit-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    .field input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Tips Cards */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .tips-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .tip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .tip-card h3 {
+      font-family: Georgia, Cambria, serif;
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .tip-card ul {
+      margin-left: 18px;
+      font-size: 13.8px;
+      color: var(--text);
+    }
+    .tip-card li { margin-bottom: 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #262C2E;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: transform 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badges">
+            <span class="badge">8–9 месяцев</span>
+            <span class="badge">Ползает и встаёт у опоры</span>
+            <span class="badge">Перт, WA</span>
+          </div>
+          <h1>План развития малышки</h1>
+          <div class="hero-sub">4 недели: понедельник–пятница, русские потешки и прогулки по Перту</div>
+        </div>
+        <div class="sync-pill" id="syncPill" title="Синхронизация между телефоном и компьютером">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Загрузка...</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressLabel">Выполнено 0 из 20 дней</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <label for="swimDaySelect">Бассейн:</label>
+        <select id="swimDaySelect" aria-label="День бассейна">
+          <option value="0">Понедельник</option>
+          <option value="1">Вторник</option>
+          <option value="2" selected>Среда</option>
+          <option value="3">Четверг</option>
+          <option value="4">Пятница</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button id="refreshBtn" class="btn btn-ghost" type="button">Обновить</button>
+        <button id="copyLinkBtn" class="btn btn-primary" type="button">Скопировать ссылку</button>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabBar" aria-label="Недели">
+      <button class="tab active" data-tab="all" type="button">Все недели</button>
+      <button class="tab" data-tab="1" type="button">Неделя 1</button>
+      <button class="tab" data-tab="2" type="button">Неделя 2</button>
+      <button class="tab" data-tab="3" type="button">Неделя 3</button>
+      <button class="tab" data-tab="4" type="button">Неделя 4</button>
+      <button class="tab" data-tab="tips" type="button">Советы и Перт</button>
+    </nav>
+
+    <main id="contentArea"></main>
+
+    <p class="footer-note">
+      Совет для телефона: нажмите «Поделиться» и выберите «На экран «Домой»», чтобы открывать план как приложение.<br />
+      Галочки и заметки автоматически синхронизируются по вашей личной ссылке.
+    </p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPABASE_URL = "https://mdgxwgjjjizrmeqcltdu.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_nxUihUoy2--4DZwOEuT6ag_OibWSn2d";
+    const DAY_NAMES = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"];
+
+    const PILLAR_META = {
+      music:   { label: "Песни и речь", color: "var(--c-music)", duration: "10–15 мин" },
+      motor:   { label: "Движение и опора", color: "var(--c-motor)", duration: "15–20 мин" },
+      swim:    { label: "Бассейн", color: "var(--c-swim)", duration: "30–45 мин" },
+      sensory: { label: "Моторика и логика", color: "var(--c-sensory)", duration: "15–20 мин" },
+      outing:  { label: "Прогулка в Перте", color: "var(--c-outing)", duration: "45–90 мин" }
+    };
+
+    const WEEKS = [
+      {
+        week: 1,
+        title: "Неделя 1: Активное ползание, ритм и первые слова",
+        activities: [
+          {
+            id: "w1-music", pillar: "music",
+            title: "Русские потешки («Ладушки», «Сорока-ворона») и «Мама тут!»",
+            skills: "Чувство ритма, ладошки, тактильная стимуляция речи, закрепление слова «мама» и первых слогов («дай», «на»).",
+            steps: [
+              "Сядьте лицом к лицу, чтобы малышка хорошо видела ваши губы. Повторяйте каждую потешку 2–3 раза с весёлыми паузами.",
+              "Игра «Мама тут!»: накиньте лёгкий платочек себе на лицо, спросите «Где мама?», снимите и улыбнитесь: «Мама тут!». Передавайте мячик друг другу со словами «Дай!» и «На!»."
+            ],
+            lyrics: [
+              {
+                name: "1. «Ладушки»",
+                how: "Хлопаем в ритм, поднимаем ручки на «Полетели!», кладём на голову на «На головку сели!».",
+                text: "Ладушки, ладушки!\nГде были? У бабушки!\nЧто ели? Кашку!\nЧто пили? Простоквашку!\nКашка сладенька, бабушка добренька!\nПопили, поели, шу-у-у! Полетели!\nНа головку сели! Сели, посидели, прочь улетели!"
+              },
+              {
+                name: "2. «Сорока-ворона»",
+                how: "Рисуем круги в ладошке, загибаем по очереди пальчики от большого к мизинцу, заканчиваем доброй щекоткой.",
+                text: "Сорока-ворона кашку варила,\nДеток кормила:\nЭтому дала, этому дала,\nЭтому дала, этому дала,\nА этому не дала: ты дров не рубил,\nВоду не носил, кашку не варил!\n(«Ну ладно, и тебе дам!» и мягкая щекотка!)"
+              }
+            ]
+          },
+          {
+            id: "w1-motor", pillar: "motor",
+            title: "Полоса препятствий «Ползи сверху и снизу»",
+            skills: "Сила корпуса и рук, ловкость, пространственное мышление («сверху» и «снизу»), уверенное ползание босиком.",
+            steps: [
+              "Разложите на полу плотную диванную подушку (15–20 см), скрученное полотенце и сделайте «туннель» (плед через два устойчивых стула или мама-мостик на четвереньках).",
+              "Занимайтесь босиком. Положите яркую игрушку по ту сторону туннеля и зовите: «Ползи под мостиком! Молодец! Теперь на подушку забирайся!»"
+            ]
+          },
+          {
+            id: "w1-swim", pillar: "swim",
+            title: "Бассейн: «Кап-кап» и пружинки на ножках у мелкого бортика",
+            skills: "Баланс в воде, сила ножек, координация и первые водные слова.",
+            steps: [
+              "Возьмите мягкую детскую лейку или стаканчик, поливайте тёплую воду на ручки и плечи: «Кап-кап-кап! Водичка тёплая! Буль-буль!»",
+              "Поддерживая за корпус у мелкой ступеньки или бортика, дайте ей весело попружинить ножками: «Прыг-прыг! Шлёп-шлёп!»"
+            ]
+          },
+          {
+            id: "w1-sensory", pillar: "sensory",
+            title: "Коробка с платочками и «Под каким стаканчиком мячик?»",
+            skills: "Пинцетный захват, логика, память и продвинутое постоянство объекта.",
+            steps: [
+              "Коробка с платочками: сложите 5–6 ярких лёгких платочков в пустую коробку из-под салфеток (убрав острый пластик). Пусть вытягивает их по одному, пока вы называете цвета.",
+              "Два стаканчика: поставьте два непрозрачных стаканчика, на её глазах накройте одним маленький безопасный мячик и спросите: «Где мячик? Ищи!». Когда станет легко, плавно поменяйте стаканчики местами."
+            ]
+          },
+          {
+            id: "w1-outing", pillar: "outing",
+            title: "Прогулка в Перте: Kings Park (Poolgarla / May Drive Parkland)",
+            skills: "Вставание и ходьба у безопасных перил, ползание по траве, звуки птиц и летние природные слова.",
+            steps: [
+              "Летом приезжайте в 8:00–9:30 утра (возьмите плед, панамку и воду). В Poolgarla Family Area (Ivey Watson Playground) огороженная зона до 6 лет с мягким покрытием рядом с Koorak Café.",
+              "Дайте ей безопасно вставать у низких перил, ползать босиком по траве в тени эвкалиптов («Птичка поёт! Листики шуршат: ш-ш-ш!») и пару минут покачаться в детских качелях-ведерке."
+            ],
+            maps: [
+              { label: "Poolgarla (Ivey Watson)", url: "https://www.google.com/maps/search/?api=1&query=Ivey+Watson+Playground+Kings+Park+Perth" },
+              { label: "May Drive Parkland", url: "https://www.google.com/maps/search/?api=1&query=May+Drive+Parkland+Kings+Park+Perth" }
+            ]
+          }
+        ]
+      },
+      {
+        week: 2,
+        title: "Неделя 2: Ходьба вдоль опоры (круизинг), баланс и пинцетный захват",
+        activities: [
+          {
+            id: "w2-music", pillar: "music",
+            title: "«По кочкам», «Идёт коза рогатая» и «Топ-топ, топает малыш»",
+            skills: "Вестибулярный аппарат, предвосхищение и память, радость от собственных шагов.",
+            steps: [
+              "Делайте весёлую паузу на 1 секунду перед словами «бух!» и «забодаю!», чтобы дочка с восторгом ждала кульминацию.",
+              "Когда она стоит и переступает у дивана, напевайте «Топ-топ, топает малыш!» и хлопайте в ритм её шагам."
+            ],
+            lyrics: [
+              {
+                name: "1. «По ровненькой дорожке / По кочкам»",
+                how: "Сидя на коленях лицом к маме: мягкие покачивания и аккуратное опускание между колен на «бух!».",
+                text: "По ровненькой дорожке,\nПо ровненькой дорожке\nШагают наши ножки:\nТоп-топ-топ, топ-топ-топ!\nПо камешкам, по камешкам,\nПо кочкам, по кочкам,\nПо маленьким листочкам...\nВ ямку: бух!"
+              },
+              {
+                name: "2. «Идёт коза рогатая»",
+                how: "Делаем «рожки» пальцами и медленно подходим к животику, меняя голос с низкого на весёлый.",
+                text: "Идёт коза рогатая,\nИдёт коза бодатая,\nНожками топ-топ,\nГлазками хлоп-хлоп!\nКто каши не ест,\nМолока не пьёт,\nЗабодаю, забодаю, забодаю!\n(лёгкая щекотка животика!)"
+              }
+            ]
+          },
+          {
+            id: "w2-motor", pillar: "motor",
+            title: "«Идём вдоль дивана за игрушками» и переход между опорами",
+            skills: "Уверенные приставные шаги вправо и влево, перенос веса тела, поворот корпуса к новой опоре.",
+            steps: [
+              "Расставьте 3–4 любимые игрушки вдоль дивана на расстоянии 30–40 см, чтобы она шла приставными шагами сначала вправо, потом влево.",
+              "Уровень выше: поставьте устойчивый невысокий пуфик в 20–25 см от дивана с игрушкой сверху, чтобы она училась разворачивать корпус и перекладывать ручку на соседнюю опору."
+            ]
+          },
+          {
+            id: "w2-swim", pillar: "swim",
+            title: "Бассейн: шаги вдоль бортика и активное плавание за уточкой",
+            skills: "Укрепление рук и ног, попеременные движения ножек в воде.",
+            steps: [
+              "Страхуя за корпус, дайте ей ухватиться за край бассейна и переступать вдоль бортика к плавающей игрушке.",
+              "Поплавайте на животике за яркой уточкой под ритмичное: «Ножки-ножки, шлёп-шлёп-шлёп! Плывём за уточкой!»"
+            ]
+          },
+          {
+            id: "w2-sensory", pillar: "sensory",
+            title: "Корзина сокровищ и «Отклей ленту стоя» (Vertical Tape Peel)",
+            skills: "Точный пинцетный захват, баланс стоя с одной свободной рукой, сравнение текстур и звуков.",
+            steps: [
+              "Отклей ленту стоя (10 мин): наклейте 6–8 полосок малярного скотча (painter's tape) на стеклянную дверь на уровне её груди, чуть загнув кончик. Пусть стоит, держится одной ручкой и отклеивает полоски щипком другой (следите, чтобы скотч не попадал в рот).",
+              "Корзина сокровищ (10 мин): деревянная ложка, металлическая чашка, силиконовый венчик, мягкая чистая кисть и плотно заклеенная прозрачная баночка с рисом. Постучите ложкой по чашке: «Тук-тук! Звенит!»"
+            ]
+          },
+          {
+            id: "w2-outing", pillar: "outing",
+            title: "Прогулка в Перте: State Library («The Story Place») и WA Museum",
+            skills: "Самостоятельный выбор книг у низких полок, социальное наблюдение, прохладная прогулка в жару.",
+            steps: [
+              "Оба места в Perth Cultural Centre (кондиционер, лифты, комнаты матери и ребёнка, парковка CPP State Library).",
+              "В The Story Place (мезонин State Library of WA, бесплатно) она сможет ползать, вставать у низких книжных полок и изучать картонки. (Занятия Rhyme Time обычно на паузе во время школьных каникул WA, но игровая зона открыта всегда.)",
+              "Загляните на 30 минут в WA Museum Boola Bardip (детям до 15 лет бесплатно) посмотреть на огромного синего кита («Смотри, огромный кит!») и сенсорные уголки Curious Kids."
+            ],
+            maps: [
+              { label: "State Library of WA", url: "https://www.google.com/maps/search/?api=1&query=State+Library+of+Western+Australia+Perth" },
+              { label: "WA Museum Boola Bardip", url: "https://www.google.com/maps/search/?api=1&query=WA+Museum+Boola+Bardip+Perth" }
+            ]
+          }
+        ]
+      },
+      {
+        week: 3,
+        title: "Неделя 3: Приседания у опоры, звукоподражание и логика",
+        activities: [
+          {
+            id: "w3-music", pillar: "music",
+            title: "«Мишка косолапый», мешочек «Кто как говорит?» и первые жесты",
+            skills: "Звукоподражание, диалог-пауза, коммуникативные жесты («пока-пока», указательный жест «вон там!»).",
+            steps: [
+              "Проиграйте потешку с мишкой, доставайте по одной игрушке из мешочка на уровне своего лица и делайте паузу 3–5 секунд для её ответа.",
+              "Убирая игрушку обратно, машите ей «Пока-пока!», а указывая на предметы вокруг, показывайте указательным пальцем: «Вон там!»"
+            ],
+            lyrics: [
+              {
+                name: "1. «Мишка косолапый»",
+                how: "Шагаем плюшевым мишкой вперевалку, нежно касаемся её лобика на «в лоб!» и весело топаем на «топ!».",
+                text: "Мишка косолапый по лесу идёт,\nШишки собирает, песенки поёт.\nВдруг упала шишка\nПрямо мишке в лоб!\nМишка рассердился\nИ ногою: топ!"
+              },
+              {
+                name: "2. «Кто как говорит?»",
+                how: "Показывайте игрушки у своих губ и радуйтесь любому ответному звуку малышки!",
+                text: "Собачка: «Гав-гав!»\nКошечка: «Мяу-мяу!»\nКоровка: «Му-у-у!»\nУточка: «Кря-кря!»\n(Машем «Пока-пока!»)"
+              }
+            ]
+          },
+          {
+            id: "w3-motor", pillar: "motor",
+            title: "«Присел, поднял и снова встал!» (Controlled Squat-to-Stand)",
+            skills: "Сила бёдер и голеностопа, умение безопасно опускаться из положения стоя (главный навык перед ходьбой!).",
+            steps: [
+              "Пока она стоит у дивана, положите прямо у её ножек любимую игрушку: «Ой, упала! Поднимай!»",
+              "Страхуя сзади, мягко помогите ей согнуть коленки, присесть на корточки (держась одной рукой за диван), взять игрушку и снова подняться. Повторите 4–6 раз."
+            ]
+          },
+          {
+            id: "w3-swim", pillar: "swim",
+            title: "Бассейн: спокойное плавание на спинке и «Догони кольцо»",
+            skills: "Расслабление, доверие воде у ушек, активное дотягивание.",
+            steps: [
+              "Положите её затылок себе на плечо, поддерживая спинку на воде 15–30 секунд под спокойную колыбельную («Баю-бай»).",
+              "Затем поиграйте на животике, догоняя и хватая плавающее колечко."
+            ]
+          },
+          {
+            id: "w3-sensory", pillar: "sensory",
+            title: "Коробка-копилка (Slot Posting) и сенсорный пакет на стекле стоя",
+            skills: "Осознанное опускание предмета в цель, координация «глаз-рука», работа указательного пальца стоя.",
+            steps: [
+              "Коробка-копилка (10 мин): прорежьте широкую безопасную щель в крышке контейнера и дайте 5–6 крупных не проглатываемых дисков (большие деревянные крышки или силиконовые подставки диаметром более 5 см). Проталкиваем внутрь («Оп! Туда! Бум!») и открываем вместе!",
+              "Сенсорный пакет на окне (5–10 мин): двойной зип-пакет с 3 ст. л. воды (или геля чиа), каплей синего красителя и мягкими фигурками приклейте скотчем по всем 4 сторонам на стеклянную дверь на уровне её груди. Пусть гоняет фигурки пальчиком стоя под вашим присмотром."
+            ]
+          },
+          {
+            id: "w3-outing", pillar: "outing",
+            title: "Прогулка в Перте: AQWA Aquarium (Hillarys Boat Harbour)",
+            skills: "Зрительное слежение, уверенное стояние с опорой у панорамных окон, морской словарик.",
+            steps: [
+              "В AQWA бесплатная парковка у марины, пеленальные комнаты у ресепшена и Touch Pool, лифт в подводный тоннель.",
+              "Дайте ей не только ехать в эргорюкзаке, но и постоять с вашей страховкой у низких стеклянных окон и перил, разглядывая скатов, черепах и ярких рыб («Смотри, большая рыба плывёт! Черепаха!»).",
+              "Бесплатная альтернатива в жару: Art Gallery of WA (AGWA) в центре Перта."
+            ],
+            maps: [
+              { label: "AQWA Hillarys", url: "https://www.google.com/maps/search/?api=1&query=AQWA+Aquarium+Hillarys+Perth" },
+              { label: "Art Gallery of WA (бесплатно)", url: "https://www.google.com/maps/search/?api=1&query=Art+Gallery+of+Western+Australia+Perth" }
+            ]
+          }
+        ]
+      },
+      {
+        week: 4,
+        title: "Неделя 4: Первые шаги с толкателем, оркестр и река",
+        activities: [
+          {
+            id: "w4-music", pillar: "music",
+            title: "«Пальчик-мальчик» и домашний оркестр с танцами у опоры",
+            skills: "Подвижность каждого пальчика, чувство ритма, баланс в танце стоя, пение и лепет.",
+            steps: [
+              "Сделайте пальчиковую гимнастику на обеих ручках, затем дайте ей два маракаса или две деревянные ложки и потанцуйте стоя у дивана под ритмичные русские песенки!"
+            ],
+            lyrics: [
+              {
+                name: "1. «Пальчик-мальчик»",
+                how: "Мягко шевелим каждый пальчик по очереди от большого к мизинцу на правой и левой ручке.",
+                text: "Пальчик-мальчик, где ты был?\nС этим братцем в лес ходил,\nС этим братцем щи варил,\nС этим братцем кашу ел,\nС этим братцем песни пел!"
+              },
+              {
+                name: "2. Домашний оркестр у дивана",
+                how: "Включайте и стучите ложками или маракасами в ритм, пританцовывая стоя:",
+                text: "• «В траве сидел кузнечик»\n• «Два весёлых гуся»\n• Екатерина Железнова («Музыка с мамой»: «У жирафа пятна», «Топ-топ»)"
+              }
+            ]
+          },
+          {
+            id: "w4-motor", pillar: "motor",
+            title: "«Толкаем тяжёлую корзину» и весёлые игры у зеркала",
+            skills: "Безопасная тренировка шагов вперёд, сила ног, осознание своего отражения.",
+            steps: [
+              "Корзина-толкатель (5–10 мин): положите в прочную низкую пластиковую корзину для белья 2–3 тяжёлые книги или полотенца (чтобы не опрокидывалась и медленно скользила по ковру). Помогите дочке толкать её стоя вперёд: «Топ-топ! Какая сильная, сама шагает!»",
+              "Игры у низкого зеркала (10 мин): называйте части лица («Где носик? Вот носик! Где глазки?»), покажите игрушку за её плечом в отражении, чтобы она обернулась её искать."
+            ]
+          },
+          {
+            id: "w4-swim", pillar: "swim",
+            title: "Бассейн: «Маленький скалолаз» у бортика и «Столкни игрушку»",
+            skills: "Сила рук, перенос веса на одну руку, уверенность в воде.",
+            steps: [
+              "Поддерживая её корпус, дайте ей держаться обеими руками за бортик бассейна.",
+              "Положите плавающую игрушку на край бортика, чтобы она потянулась одной рукой и столкнула её в воду: «Толкни! Бульк!»"
+            ]
+          },
+          {
+            id: "w4-sensory", pillar: "sensory",
+            title: "Съедобное рисование йогуртом или пюре (стоя или в стульчике)",
+            skills: "Сенсорная открытость (профилактика избирательности в еде), работа указательного пальца и творчество.",
+            steps: [
+              "Смешайте греческий йогурт в 3 мисочках с пюре черники, манго/тыквы и свёклы/малины (безмолочный вариант: банан, авокадо и овсяное пюре).",
+              "Выложите капли на столик стульчика или на большой противень на низком столике (можно рисовать стоя!). Покажите, как проводить полоски пальчиком: «Смотри, полосочка! Вкусное!»"
+            ]
+          },
+          {
+            id: "w4-outing", pillar: "outing",
+            title: "Прогулка в Перте: Matilda Bay Reserve (Swan River)",
+            skills: "Наблюдение за птицами, ходьба у парковых скамеек, прохладная вода и песок.",
+            steps: [
+              "Приезжайте на Matilda Bay Reserve (Crawley, под Kings Park) в 8:00–9:30 утра, пока на реке прохладно. Рядом Bayside Kitchen и Matilda Bay Tea House.",
+              "Понаблюдайте за чёрными лебедями и пеликанами («Смотри, чёрный лебедь!»), походите вдоль низкой скамейки, помочите ножки в спокойной воде и потрогайте прохладный песок под присмотром.",
+              "Запасной вариант в жару 35°C+: Scitech Discoverland (West Perth), закрытая игровая зона 0–6 лет с водными столиками и низкими станциями для ползунков и начинающих ходить малышей."
+            ],
+            maps: [
+              { label: "Matilda Bay Reserve", url: "https://www.google.com/maps/search/?api=1&query=Matilda+Bay+Reserve+Crawley+Perth" },
+              { label: "Scitech Discoverland (в жару)", url: "https://www.google.com/maps/search/?api=1&query=Scitech+West+Perth" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const TIPS = [
+      {
+        title: "1. Поддержка ранней ходьбы",
+        bullets: [
+          "Максимально много времени босиком дома: голая стопа даёт мозгу точные сигналы о равновесии и правильно формирует свод стопы.",
+          "Не водите за поднятые вверх ручки: полезнее ходьба вдоль дивана, приседания за игрушкой, переход между опорами и толкание утяжелённой корзины.",
+          "Обувь понадобится только для первых шагов на улице (мягкая гнущаяся подошва, широкий носок)."
+        ]
+      },
+      {
+        title: "2. Русский язык в Австралии",
+        bullets: [
+          "Расширяйте её «мама» и лепет в короткие фразы: «Да, я мама! Мама рядом! Хочешь мячик?»",
+          "5 минут русских картонок перед сном: Агния Барто («Игрушки»), Владимир Сутеев, короткие стихи Чуковского, книжки с окошками.",
+          "Аудио без экранов: Екатерина и Сергей Железновы («Музыка с мамой») и русские народные потешки."
+        ]
+      },
+      {
+        title: "3. Безопасность дома и лето в Перте",
+        bullets: [
+          "Раз дочка уже встаёт у кроватки, опустите дно кроватки на самый нижний уровень, закрепите неустойчивую мебель и уберите скатерти.",
+          "Тест втулки от туалетной бумаги: каждая игрушка должна быть шире втулки, без мелких деталей.",
+          "В парки Перта лучше выходить до 9:30 утра (или после 16:30), не накрывая коляску плотной пелёнкой наглухо."
+        ]
+      },
+      {
+        title: "4. Группы для малышей в Перте",
+        bullets: [
+          "Better Beginnings Baby Rhyme Time (бесплатно в районных библиотеках в учебные четверти).",
+          "Baby Sensory Perth (0–13 мес) и Little Play (Maylands и Canning Vale, группы 6–12 мес для ползунков).",
+          "Годовой абонемент в Perth Zoo для прохладных утренних прогулок."
+        ]
+      }
+    ];
+
+    function randomSyncKey() {
+      const bytes = new Uint8Array(24);
+      crypto.getRandomValues(bytes);
+      return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function getSyncKeyFromUrl() {
+      const hash = window.location.hash.replace(/^#/, "");
+      const params = new URLSearchParams(hash);
+      let key = params.get("k") || "";
+      if (key.length < 24) {
+        const saved = localStorage.getItem("baby_plan_last_sync_key");
+        if (saved && saved.length >= 24) {
+          key = saved;
+        } else {
+          key = randomSyncKey();
+        }
+        window.history.replaceState(null, "", "#k=" + encodeURIComponent(key));
+      }
+      try { localStorage.setItem("baby_plan_last_sync_key", key); } catch (e) {}
+      return key;
+    }
+
+    const SYNC_KEY = getSyncKeyFromUrl();
+    const LOCAL_CACHE_KEY = "baby_plan_state_" + SYNC_KEY;
+
+    let state = {
+      completed: {},
+      notes: {},
+      customTitles: {},
+      swimDayIndex: 2,
+      timestamps: {},
+      swimDayUpdatedAt: 0
+    };
+    let ui = {
+      activeTab: "all",
+      expanded: {}
+    };
+
+    let saveTimer = null;
+    let isSyncing = false;
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncText");
+      dot.className = "sync-dot" + (mode === "saving" ? " saving" : mode === "offline" ? " offline" : "");
+      label.textContent = text;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            completed: parsed.completed || {},
+            notes: parsed.notes || {},
+            customTitles: parsed.customTitles || {},
+            swimDayIndex: typeof parsed.swimDayIndex === "number" ? parsed.swimDayIndex : 2,
+            timestamps: parsed.timestamps || {},
+            swimDayUpdatedAt: parsed.swimDayUpdatedAt || 0
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function mergeRemoteState(remote) {
+      if (!remote || typeof remote !== "object") return false;
+      let changed = false;
+      const rTs = remote.timestamps || {};
+      const rCompleted = remote.completed || {};
+      const rNotes = remote.notes || {};
+      const rTitles = remote.customTitles || {};
+
+      const allKeys = new Set([
+        ...Object.keys(rTs),
+        ...Object.keys(rCompleted),
+        ...Object.keys(rNotes),
+        ...Object.keys(rTitles)
+      ]);
+
+      allKeys.forEach(k => {
+        const remoteTime = rTs[k] || 1;
+        const localTime = state.timestamps[k] || 0;
+        if (remoteTime >= localTime) {
+          if (k.startsWith("c:")) {
+            const id = k.slice(2);
+            if (!!state.completed[id] !== !!rCompleted[id]) {
+              state.completed[id] = !!rCompleted[id];
+              changed = true;
+            }
+          } else if (k.startsWith("n:")) {
+            const id = k.slice(2);
+            if ((state.notes[id] || "") !== (rNotes[id] || "")) {
+              state.notes[id] = rNotes[id] || "";
+              changed = true;
+            }
+          } else if (k.startsWith("t:")) {
+            const id = k.slice(2);
+            if ((state.customTitles[id] || "") !== (rTitles[id] || "")) {
+              state.customTitles[id] = rTitles[id] || "";
+              changed = true;
+            }
+          } else {
+            if (idInCompleted(k, rCompleted) && !!state.completed[k] !== !!rCompleted[k]) {
+              state.completed[k] = !!rCompleted[k];
+              changed = true;
+            }
+          }
+          state.timestamps[k] = remoteTime;
+        }
+      });
+
+      if ((remote.swimDayUpdatedAt || 0) >= (state.swimDayUpdatedAt || 0) && typeof remote.swimDayIndex === "number") {
+        if (state.swimDayIndex !== remote.swimDayIndex) {
+          state.swimDayIndex = remote.swimDayIndex;
+          changed = true;
+        }
+        state.swimDayUpdatedAt = remote.swimDayUpdatedAt || 0;
+      }
+
+      if (changed) saveLocal();
+      return changed;
+    }
+
+    function idInCompleted(k, obj) {
+      return Object.prototype.hasOwnProperty.call(obj, k);
+    }
+
+    async function pullFromCloud(silent = false) {
+      if (!silent) setSyncStatus("saving", "Синхронизация...");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/baby_plan_state?select=state,updated_at`, {
+          method: "GET",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "x-sync-key": SYNC_KEY
+          }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        if (rows && rows.length > 0 && rows[0].state) {
+          const changed = mergeRemoteState(rows[0].state);
+          if (changed) render();
+        }
+        setSyncStatus("ok", "Синхронизировано");
+      } catch (e) {
+        setSyncStatus("offline", "Офлайн");
+      }
+    }
+
+    async function pushToCloud() {
+      if (isSyncing) {
+        schedulePush();
+        return;
+      }
+      isSyncing = true;
+      setSyncStatus("saving", "Сохранение...");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/baby_plan_state`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+            "x-sync-key": SYNC_KEY
+          },
+          body: JSON.stringify({
+            sync_key: SYNC_KEY,
+            state: state
+          })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setSyncStatus("ok", "Синхронизировано");
+      } catch (e) {
+        setSyncStatus("offline", "Офлайн");
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function schedulePush(delay = 350) {
+      saveLocal();
+      clearTimeout(saveTimer);
+      setSyncStatus("saving", "Сохранение...");
+      saveTimer = setTimeout(pushToCloud, delay);
+    }
+
+    function getOrderedActivities(weekObj) {
+      const nonSwim = weekObj.activities.filter(a => a.pillar !== "swim");
+      const swim = weekObj.activities.find(a => a.pillar === "swim");
+      const ordered = [...nonSwim];
+      ordered.splice(state.swimDayIndex, 0, swim);
+      return ordered;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function updateProgress() {
+      const total = WEEKS.reduce((acc, w) => acc + w.activities.length, 0);
+      const done = WEEKS.reduce((acc, w) => acc + w.activities.filter(a => state.completed[a.id]).length, 0);
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progressLabel").textContent = `Выполнено ${done} из ${total} дней`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function render() {
+      updateProgress();
+      document.getElementById("swimDaySelect").value = String(state.swimDayIndex);
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === String(ui.activeTab));
+      });
+
+      const container = document.getElementById("contentArea");
+      container.innerHTML = "";
+
+      if (ui.activeTab === "tips") {
+        const grid = document.createElement("div");
+        grid.className = "tips-grid";
+        TIPS.forEach(sec => {
+          const card = document.createElement("section");
+          card.className = "tip-card";
+          card.innerHTML = `
+            <h3>${esc(sec.title)}</h3>
+            <ul>${sec.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+          `;
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+        return;
+      }
+
+      const weeksToShow = ui.activeTab === "all"
+        ? WEEKS
+        : WEEKS.filter(w => String(w.week) === String(ui.activeTab));
+
+      weeksToShow.forEach(weekObj => {
+        const ordered = getOrderedActivities(weekObj);
+        const weekDone = ordered.filter(a => state.completed[a.id]).length;
+
+        const sec = document.createElement("section");
+        sec.className = "week-section";
+        sec.innerHTML = `
+          <div class="week-head">
+            <h2>${esc(weekObj.title)}</h2>
+            <span class="week-count">${weekDone} / 5 готово</span>
+          </div>
+        `;
+
+        ordered.forEach((act, dayIdx) => {
+          const dayName = DAY_NAMES[dayIdx];
+          const meta = PILLAR_META[act.pillar];
+          const isDone = !!state.completed[act.id];
+          const isOpen = !!ui.expanded[act.id];
+          const title = state.customTitles[act.id] || act.title;
+          const note = state.notes[act.id] || "";
+
+          const card = document.createElement("article");
+          card.className = "day-card" + (isDone ? " done" : "");
+
+          const row = document.createElement("div");
+          row.className = "day-row";
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.className = "check-btn" + (isDone ? " checked" : "");
+          checkBtn.setAttribute("aria-label", `Отметить ${dayName}`);
+          checkBtn.setAttribute("aria-pressed", String(isDone));
+          if (isDone) {
+            checkBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>`;
+          }
+          checkBtn.addEventListener("click", () => {
+            state.completed[act.id] = !state.completed[act.id];
+            state.timestamps["c:" + act.id] = Date.now();
+            render();
+            schedulePush(150);
+          });
+
+          const summaryBtn = document.createElement("button");
+          summaryBtn.type = "button";
+          summaryBtn.className = "day-summary";
+          summaryBtn.innerHTML = `
+            <div class="day-meta">
+              <span class="day-name">${esc(dayName)}</span>
+              <span class="pillar-chip">
+                <span class="pillar-dot" style="background:${meta.color};"></span>
+                <span>${esc(meta.label)}</span>
+              </span>
+              <span style="color:var(--muted);">${esc(meta.duration)}</span>
+              ${isDone ? `<span class="done-chip">Готово</span>` : ""}
+              ${note.trim() ? `<span class="note-indicator">• Заметка</span>` : ""}
+            </div>
+            <div class="day-title">${esc(title)}</div>
+          `;
+          summaryBtn.addEventListener("click", () => {
+            ui.expanded[act.id] = !ui.expanded[act.id];
+            render();
+          });
+
+          const chevBtn = document.createElement("button");
+          chevBtn.type = "button";
+          chevBtn.className = "chev-btn" + (isOpen ? " open" : "");
+          chevBtn.setAttribute("aria-label", isOpen ? "Свернуть" : "Раскрыть");
+          chevBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 8 10 12 14 8"></polyline></svg>`;
+          chevBtn.addEventListener("click", () => {
+            ui.expanded[act.id] = !ui.expanded[act.id];
+            render();
+          });
+
+          row.appendChild(checkBtn);
+          row.appendChild(summaryBtn);
+          row.appendChild(chevBtn);
+          card.appendChild(row);
+
+          if (isOpen) {
+            const detail = document.createElement("div");
+            detail.className = "day-detail";
+
+            const lyricsHtml = act.lyrics ? `
+              <div class="lyrics-grid">
+                ${act.lyrics.map(l => `
+                  <div class="lyric-box">
+                    <div class="lyric-name">${esc(l.name)}</div>
+                    <div class="lyric-how">${esc(l.how)}</div>
+                    <div class="lyric-verse">${esc(l.text)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : "";
+
+            const mapsHtml = act.maps ? `
+              <div class="maps-row">
+                ${act.maps.map(m => `
+                  <a class="map-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">
+                    📍 ${esc(m.label)} (Карта)
+                  </a>
+                `).join("")}
+              </div>
+            ` : "";
+
+            detail.innerHTML = `
+              <div class="skills-line"><strong>Что развивает:</strong> ${esc(act.skills)}</div>
+              <ul class="steps-list">
+                ${act.steps.map(s => `<li>${esc(s)}</li>`).join("")}
+              </ul>
+              ${lyricsHtml}
+              ${mapsHtml}
+              <div class="edit-grid">
+                <div class="field">
+                  <label>Заметка / реакция малышки</label>
+                  <input type="text" data-note="${act.id}" value="${esc(note)}" placeholder="Например: смеялась, сказала мама..." />
+                </div>
+                <div class="field">
+                  <label>Своё название (если хотите заменить)</label>
+                  <input type="text" data-title="${act.id}" value="${esc(title)}" />
+                </div>
+              </div>
+            `;
+
+            detail.querySelector(`[data-note="${act.id}"]`).addEventListener("input", (e) => {
+              state.notes[act.id] = e.target.value;
+              state.timestamps["n:" + act.id] = Date.now();
+              schedulePush(600);
+            });
+
+            detail.querySelector(`[data-title="${act.id}"]`).addEventListener("input", (e) => {
+              state.customTitles[act.id] = e.target.value;
+              state.timestamps["t:" + act.id] = Date.now();
+              const tEl = row.querySelector(".day-title");
+              if (tEl) tEl.textContent = e.target.value || act.title;
+              schedulePush(600);
+            });
+
+            card.appendChild(detail);
+          }
+
+          sec.appendChild(card);
+        });
+
+        container.appendChild(sec);
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ui.activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById("swimDaySelect").addEventListener("change", (e) => {
+      state.swimDayIndex = Number(e.target.value);
+      state.swimDayUpdatedAt = Date.now();
+      render();
+      schedulePush(150);
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", async () => {
+      await pullFromCloud(false);
+      showToast("Синхронизировано");
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Личная ссылка скопирована!");
+      } catch (e) {
+        prompt("Скопируйте вашу личную ссылку:", url);
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) pullFromCloud(true);
+    });
+    window.addEventListener("online", () => {
+      pushToCloud().then(() => pullFromCloud(true));
+    });
+    setInterval(() => {
+      if (!document.hidden && !isSyncing) pullFromCloud(true);
+    }, 30000);
+
+    // Boot
+    loadLocal();
+    ui.expanded["w1-music"] = true;
+    render();
+    pullFromCloud(false);
+  </script>
+</body>
+</html>
