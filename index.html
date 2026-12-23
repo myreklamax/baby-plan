@@ -1344,28 +1344,8 @@
       }
     ];
 
-    function randomSyncKey() {
-      const bytes = new Uint8Array(24);
-      crypto.getRandomValues(bytes);
-      return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
-
-    function getSyncKeyFromUrl() {
-      const hash = window.location.hash.replace(/^#/, "");
-      const params = new URLSearchParams(hash);
-      let key = params.get("k") || "";
-      if (key.length < 24) {
-        let saved = "";
-        try { saved = localStorage.getItem("baby_plan_last_sync_key") || ""; } catch (e) {}
-        key = saved.length >= 24 ? saved : randomSyncKey();
-        window.history.replaceState(null, "", "#k=" + encodeURIComponent(key));
-      }
-      try { localStorage.setItem("baby_plan_last_sync_key", key); } catch (e) {}
-      return key;
-    }
-
-    const SYNC_KEY = getSyncKeyFromUrl();
-    const LOCAL_CACHE_KEY = "baby_plan_state_" + SYNC_KEY;
+    const SYNC_KEY = "cJ7maOUERidwdBHkA3TAG5tT1iXwLD7B";
+    const LOCAL_CACHE_KEY = "baby_plan_state_v2_" + SYNC_KEY;
     const LANG_STORAGE_KEY = "baby_plan_lang";
 
     let lang = "ru";
@@ -1390,7 +1370,11 @@
     };
 
     let saveTimer = null;
-    let isSyncing = false;
+    let isPushing = false;
+    let pendingPush = false;
+    let isPulling = false;
+
+    const ALL_ACT_IDS = WEEKS.flatMap(w => w.activities.map(a => a.id));
 
     function t() { return I18N[lang]; }
 
@@ -1411,6 +1395,17 @@
       el._timer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
+    function cleanTimestamps(ts) {
+      const out = {};
+      if (!ts || typeof ts !== "object") return out;
+      Object.keys(ts).forEach(k => {
+        if ((k.startsWith("c:") || k.startsWith("n:") || k.startsWith("t:")) && typeof ts[k] === "number") {
+          out[k] = ts[k];
+        }
+      });
+      return out;
+    }
+
     function loadLocal() {
       try {
         const raw = localStorage.getItem(LOCAL_CACHE_KEY);
@@ -1421,7 +1416,7 @@
             notes: parsed.notes || {},
             customTitles: parsed.customTitles || {},
             swimDayIndex: typeof parsed.swimDayIndex === "number" ? parsed.swimDayIndex : 2,
-            timestamps: parsed.timestamps || {},
+            timestamps: cleanTimestamps(parsed.timestamps),
             swimDayUpdatedAt: parsed.swimDayUpdatedAt || 0
           };
         }
@@ -1432,94 +1427,133 @@
       try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    function nextTimestamp(key) {
+      return Math.max(Date.now(), (state.timestamps[key] || 0) + 1);
+    }
+
     function mergeRemoteState(remote) {
       if (!remote || typeof remote !== "object") return false;
       let changed = false;
-      const rTs = remote.timestamps || {};
+      const rTs = cleanTimestamps(remote.timestamps);
       const rCompleted = remote.completed || {};
       const rNotes = remote.notes || {};
       const rTitles = remote.customTitles || {};
 
-      const allKeys = new Set([
-        ...Object.keys(rTs),
-        ...Object.keys(rCompleted),
-        ...Object.keys(rNotes),
-        ...Object.keys(rTitles)
-      ]);
-
-      allKeys.forEach(k => {
-        const remoteTime = rTs[k] || 1;
-        const localTime = state.timestamps[k] || 0;
-        if (remoteTime >= localTime) {
-          if (k.startsWith("c:")) {
-            const id = k.slice(2);
-            if (!!state.completed[id] !== !!rCompleted[id]) {
-              state.completed[id] = !!rCompleted[id];
-              changed = true;
-            }
-          } else if (k.startsWith("n:")) {
-            const id = k.slice(2);
-            if ((state.notes[id] || "") !== (rNotes[id] || "")) {
-              state.notes[id] = rNotes[id] || "";
-              changed = true;
-            }
-          } else if (k.startsWith("t:")) {
-            const id = k.slice(2);
-            if ((state.customTitles[id] || "") !== (rTitles[id] || "")) {
-              state.customTitles[id] = rTitles[id] || "";
-              changed = true;
-            }
-          } else if (Object.prototype.hasOwnProperty.call(rCompleted, k)) {
-            if (!!state.completed[k] !== !!rCompleted[k]) {
-              state.completed[k] = !!rCompleted[k];
-              changed = true;
-            }
+      ALL_ACT_IDS.forEach(id => {
+        // Completed flag
+        const ck = "c:" + id;
+        const rCTime = rTs[ck] || (Object.prototype.hasOwnProperty.call(rCompleted, id) ? 1 : 0);
+        const lCTime = state.timestamps[ck] || 0;
+        if (rCTime > lCTime) {
+          const nextVal = !!rCompleted[id];
+          if (!!state.completed[id] !== nextVal) {
+            state.completed[id] = nextVal;
+            changed = true;
           }
-          state.timestamps[k] = remoteTime;
+          state.timestamps[ck] = rCTime;
+        }
+
+        // Note
+        const nk = "n:" + id;
+        const rNTime = rTs[nk] || (Object.prototype.hasOwnProperty.call(rNotes, id) ? 1 : 0);
+        const lNTime = state.timestamps[nk] || 0;
+        if (rNTime > lNTime) {
+          const nextNote = rNotes[id] || "";
+          if ((state.notes[id] || "") !== nextNote) {
+            state.notes[id] = nextNote;
+            changed = true;
+          }
+          state.timestamps[nk] = rNTime;
+        }
+
+        // Custom title
+        const tk = "t:" + id;
+        const rTTime = rTs[tk] || (Object.prototype.hasOwnProperty.call(rTitles, id) ? 1 : 0);
+        const lTTime = state.timestamps[tk] || 0;
+        if (rTTime > lTTime) {
+          const nextTitle = rTitles[id] || "";
+          if ((state.customTitles[id] || "") !== nextTitle) {
+            state.customTitles[id] = nextTitle;
+            changed = true;
+          }
+          state.timestamps[tk] = rTTime;
         }
       });
 
-      if ((remote.swimDayUpdatedAt || 0) >= (state.swimDayUpdatedAt || 0) && typeof remote.swimDayIndex === "number") {
+      const rSwimTime = remote.swimDayUpdatedAt || 0;
+      const lSwimTime = state.swimDayUpdatedAt || 0;
+      if (rSwimTime > lSwimTime && typeof remote.swimDayIndex === "number") {
         if (state.swimDayIndex !== remote.swimDayIndex) {
           state.swimDayIndex = remote.swimDayIndex;
           changed = true;
         }
-        state.swimDayUpdatedAt = remote.swimDayUpdatedAt || 0;
+        state.swimDayUpdatedAt = rSwimTime;
       }
 
       if (changed) saveLocal();
       return changed;
     }
 
+    async function fetchRemoteRow() {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/baby_plan_state?select=state,updated_at`, {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "x-sync-key": SYNC_KEY
+        }
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const rows = await res.json();
+      return (rows && rows.length > 0 && rows[0].state) ? rows[0].state : null;
+    }
+
     async function pullFromCloud(silent = false) {
+      if (isPushing || isPulling) return;
+      isPulling = true;
       if (!silent) setSyncStatus("saving", "syncLoading");
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/baby_plan_state?select=state,updated_at`, {
-          method: "GET",
-          headers: { "apikey": SUPABASE_KEY, "x-sync-key": SYNC_KEY }
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = await res.json();
-        if (rows && rows.length > 0 && rows[0].state) {
-          const changed = mergeRemoteState(rows[0].state);
-          if (changed) render();
+        const remote = await fetchRemoteRow();
+        if (remote) {
+          const changed = mergeRemoteState(remote);
+          if (changed) {
+            const active = document.activeElement;
+            const isTyping = active && active.tagName === "INPUT";
+            if (!isTyping) render();
+            else updateProgress();
+          }
         }
         setSyncStatus("ok", "syncOk");
       } catch (e) {
         setSyncStatus("offline", "syncOffline");
+      } finally {
+        isPulling = false;
       }
     }
 
     async function pushToCloud() {
-      if (isSyncing) {
-        schedulePush();
+      if (isPushing) {
+        pendingPush = true;
         return;
       }
-      isSyncing = true;
+      isPushing = true;
+      pendingPush = false;
       setSyncStatus("saving", "syncSaving");
       try {
+        // Pull and merge first so we never overwrite the other phone's latest checkmark
+        const remote = await fetchRemoteRow();
+        if (remote) {
+          const changed = mergeRemoteState(remote);
+          if (changed) {
+            const active = document.activeElement;
+            const isTyping = active && active.tagName === "INPUT";
+            if (!isTyping) render();
+          }
+        }
+
         const res = await fetch(`${SUPABASE_URL}/rest/v1/baby_plan_state`, {
           method: "POST",
+          cache: "no-store",
           headers: {
             "apikey": SUPABASE_KEY,
             "Content-Type": "application/json",
@@ -1529,15 +1563,20 @@
           body: JSON.stringify({ sync_key: SYNC_KEY, state: state })
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
+        saveLocal();
         setSyncStatus("ok", "syncOk");
       } catch (e) {
         setSyncStatus("offline", "syncOffline");
       } finally {
-        isSyncing = false;
+        isPushing = false;
+        if (pendingPush) {
+          pendingPush = false;
+          pushToCloud();
+        }
       }
     }
 
-    function schedulePush(delay = 350) {
+    function schedulePush(delay = 200) {
       saveLocal();
       clearTimeout(saveTimer);
       setSyncStatus("saving", "syncSaving");
@@ -1669,9 +1708,9 @@
           }
           checkBtn.addEventListener("click", () => {
             state.completed[act.id] = !state.completed[act.id];
-            state.timestamps["c:" + act.id] = Date.now();
+            state.timestamps["c:" + act.id] = nextTimestamp("c:" + act.id);
             render();
-            schedulePush(150);
+            schedulePush(120);
           });
 
           const summaryBtn = document.createElement("button");
@@ -1757,16 +1796,16 @@
 
             detail.querySelector(`[data-note="${act.id}"]`).addEventListener("input", (e) => {
               state.notes[act.id] = e.target.value;
-              state.timestamps["n:" + act.id] = Date.now();
-              schedulePush(600);
+              state.timestamps["n:" + act.id] = nextTimestamp("n:" + act.id);
+              schedulePush(500);
             });
 
             detail.querySelector(`[data-title="${act.id}"]`).addEventListener("input", (e) => {
               state.customTitles[act.id] = e.target.value;
-              state.timestamps["t:" + act.id] = Date.now();
+              state.timestamps["t:" + act.id] = nextTimestamp("t:" + act.id);
               const tEl = row.querySelector(".day-title");
               if (tEl) tEl.textContent = e.target.value || defaultTitle;
-              schedulePush(600);
+              schedulePush(500);
             });
 
             card.appendChild(detail);
@@ -1789,9 +1828,9 @@
 
     document.getElementById("swimDaySelect").addEventListener("change", (e) => {
       state.swimDayIndex = Number(e.target.value);
-      state.swimDayUpdatedAt = Date.now();
+      state.swimDayUpdatedAt = Math.max(Date.now(), (state.swimDayUpdatedAt || 0) + 1);
       render();
-      schedulePush(150);
+      schedulePush(120);
     });
 
     document.getElementById("refreshBtn").addEventListener("click", async () => {
@@ -1800,7 +1839,7 @@
     });
 
     document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      const url = window.location.href;
+      const url = window.location.origin + window.location.pathname;
       try {
         await navigator.clipboard.writeText(url);
         showToast(t().toastCopied);
@@ -1812,12 +1851,18 @@
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) pullFromCloud(true);
     });
+    window.addEventListener("pageshow", () => {
+      pullFromCloud(true);
+    });
+    window.addEventListener("focus", () => {
+      pullFromCloud(true);
+    });
     window.addEventListener("online", () => {
-      pushToCloud().then(() => pullFromCloud(true));
+      pushToCloud();
     });
     setInterval(() => {
-      if (!document.hidden && !isSyncing) pullFromCloud(true);
-    }, 30000);
+      if (!document.hidden) pullFromCloud(true);
+    }, 5000);
 
     // Boot
     loadLocal();
